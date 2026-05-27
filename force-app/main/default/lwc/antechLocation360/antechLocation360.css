@@ -1,0 +1,569 @@
+:host {
+    display: block;
+}
+
+/* Status Section (actions slot) */
+.status-section {
+    display: flex;
+    align-items: center;
+}
+
+.rollout-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+}
+
+.rollout-status_delayed {
+    background: #fff3e0;
+    border: 1px solid #e65100;
+}
+
+.status-icon {
+    --slds-c-icon-color-foreground-default: #e65100;
+}
+
+.status-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e65100;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.status-detail {
+    font-size: 0.625rem;
+    color: #bf360c;
+    font-weight: 600;
+}
+
+/* Badges */
+.badge-row {
+    display: flex;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+}
+
+/* KPI Metrics Row */
+.metrics-row {
+    display: flex;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    margin: 0 -1rem;
+}
+
+.metric-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem 0.625rem;
+    border-right: 1px solid #e5e5e5;
+    text-align: center;
+}
+
+.metric-tile:last-child {
+    border-right: none;
+}
+
+.metric-tile_warn  { /* no background — keep class for compatibility */ }
+.metric-tile_alert { /* no background — keep class for compatibility */ }
+
+.metric-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #181818;
+    line-height: 1.25;
+}
+
+.metric-value_warn  { color: #181818; }
+.metric-value_alert { color: #181818; }
+
+.metric-unit {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #706e6b;
+}
+
+.metric-delta {
+    font-size: 0.625rem;
+    font-weight: 600;
+    margin-top: 0.1rem;
+}
+
+.metric-delta_positive { color: #2e844a; }
+.metric-delta_negative { color: #ba0517; }
+
+.metric-label {
+    font-size: 0.6875rem;
+    color: #706e6b;
+    margin-top: 0.2rem;
+    line-height: 1.3;
+}
+
+/* Rollout Checklist */
+.checklist-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.checklist-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.5rem 0.375rem;
+    border-bottom: 1px solid #f0f0f0;
+    border-left: 3px solid transparent;
+}
+
+.checklist-row_complete {
+    border-left-color: #2e844a;
+    opacity: 0.7;
+}
+
+.checklist-row_blocked {
+    border-left-color: #ba0517;
+    background: #fef0ef;
+}
+
+.checklist-row_pending {
+    border-left-color: #b0bec5;
+}
+
+.checklist-icon {
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+.checklist-content {
+    flex: 1;
+}
+
+.checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.checklist-step {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #3e3e3c;
+}
+
+.checklist-date {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #706e6b;
+}
+
+.checklist-detail {
+    font-size: 0.75rem;
+    color: #9e9e9e;
+    margin: 0.125rem 0 0;
+}
+
+/* Equipment */
+.equipment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.equipment-card {
+    background: #fafafc;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 0.625rem 0.75rem;
+}
+
+.eq-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3e3e3c;
+}
+
+.eq-status {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.eq-status_operational {
+    background: #e0f2f1;
+    color: #00857c;
+}
+
+.eq-status_pending {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.eq-meta {
+    font-size: 0.6875rem;
+    color: #9e9e9e;
+    margin: 0.125rem 0 0;
+}
+
+/* Staff Training */
+.training-progress-bar {
+    margin-bottom: 0.75rem;
+}
+
+.training-summary {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 0.375rem;
+}
+
+.staff-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 0.75rem;
+}
+
+.staff-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #3e3e3c;
+}
+
+.staff-role {
+    font-size: 0.6875rem;
+    color: #9e9e9e;
+}
+
+.train-status {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.train-status_not-started {
+    background: #f5f5f5;
+    color: #9e9e9e;
+}
+
+.train-status_enrolled {
+    background: #e3f2fd;
+    color: #1b96ff;
+}
+
+.train-status_complete {
+    background: #e0f2f1;
+    color: #00857c;
+}
+
+.staff-cert {
+    font-size: 0.6875rem;
+    color: #706e6b;
+    min-width: 7rem;
+    text-align: right;
+}
+
+/* Open Issues */
+.issue-card {
+    background: #fef0ef;
+    border: 1px solid #ef9a9a;
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+
+.issue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.375rem;
+}
+
+.issue-case {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #3e3e3c;
+}
+
+.issue-priority {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.issue-priority_high {
+    background: #ba0517;
+    color: #fff;
+}
+
+.issue-subject {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #ba0517;
+    margin: 0;
+}
+
+.issue-detail {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin: 0.25rem 0;
+}
+
+.issue-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.6875rem;
+    color: #9e9e9e;
+    margin-top: 0.375rem;
+}
+
+/* Timeline */
+.timeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 1.5rem;
+    list-style: none;
+    margin: 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    bottom: 1rem;
+    width: 2px;
+    background: #e0e5ee;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.25rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -1.5rem;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-dot_alert { background: #ba0517; }
+.timeline-dot_rollout { background: #00857c; }
+.timeline-dot_service { background: #ff9a3c; }
+.timeline-dot_internal { background: #78909c; }
+.timeline-dot_executive { background: #032d60; }
+.timeline-dot_sales { background: #1b96ff; }
+
+.timeline-content {
+    padding-left: 0.25rem;
+}
+
+.timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #3e3e3c;
+    min-width: 3rem;
+}
+
+.source-badge {
+    font-size: 0.625rem;
+    font-weight: 600;
+    padding: 0.0625rem 0.375rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.source-badge_alert { background: #fde8e8; color: #ba0517; }
+.source-badge_rollout { background: #e0f2f1; color: #00857c; }
+.source-badge_service { background: #fff3e0; color: #e65100; }
+.source-badge_internal { background: #eceff1; color: #546e7a; }
+.source-badge_executive { background: #e3ecf7; color: #032d60; }
+.source-badge_sales { background: #e3f2fd; color: #1b96ff; }
+
+.timeline-description {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #3e3e3c;
+    margin: 0;
+}
+
+.timeline-detail {
+    font-size: 0.75rem;
+    color: #9e9e9e;
+    margin: 0.125rem 0 0;
+}
+
+/* Data 360 Badge */
+.data-cloud-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #e65100, #ba0517);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Footer */
+.footer-text {
+    text-align: center;
+    width: 100%;
+    font-size: 0.6875rem;
+    color: #9e9e9e;
+}
+
+/* Header actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    flex-shrink: 0;
+}
+
+/* Live status variant */
+.rollout-status_live {
+    background: #e0f2f1;
+    border: 1px solid #00857c;
+}
+
+.rollout-status_live .status-text {
+    color: #00857c;
+}
+
+.rollout-status_live .status-detail {
+    color: #00857c;
+}
+
+.rollout-status_live .status-icon {
+    --slds-c-icon-color-foreground-default: #00857c;
+}
+
+/* Success metric tile */
+.metric-tile_success {
+    background: #e0f2f1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid #e5e5e5;
+}
+
+.metric-tile_success .metric-value {
+    color: #00857c;
+}
+
+/* Expandable checklist header */
+.checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checklist-header:hover .checklist-step {
+    color: #1b96ff;
+}
+
+.checklist-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.expand-icon {
+    --slds-c-icon-color-foreground-default: #9e9e9e;
+    flex-shrink: 0;
+}
+
+/* Expandable timeline description row */
+.timeline-description-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    gap: 0.375rem;
+}
+
+.timeline-description-row:hover .timeline-description {
+    color: #1b96ff;
+}
+
+/* Modal */
+.modal-body-text {
+    font-size: 0.9375rem;
+    color: #3e3e3c;
+    line-height: 1.6;
+}
+
+/* Badge variants */
+.badge-success lightning-badge {
+    --slds-c-badge-color-background: #e0f2f1;
+    --slds-c-badge-text-color: #00857c;
+}
+
+.badge-warn lightning-badge {
+    --slds-c-badge-color-background: #fff3e0;
+    --slds-c-badge-text-color: #e65100;
+}
+
+.badge-alert lightning-badge {
+    --slds-c-badge-color-background: #fde8e8;
+    --slds-c-badge-text-color: #ba0517;
+}
+
+.reset-kpi { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 3px; border: 1px solid; display: inline-block; margin-bottom: 0.5rem; }
+.reset-kpi_above { background: #eaf5ea; color: #15873a; border-color: #c3e6c3; }
+.reset-kpi_on    { background: #f3f3f3; color: #514f4d; border-color: #e0e0e0; }
+.reset-kpi_below { background: #fdf3e8; color: #b05e00; border-color: #f5d9b3; }

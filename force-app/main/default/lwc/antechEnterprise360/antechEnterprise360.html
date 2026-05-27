@@ -1,0 +1,435 @@
+<template>
+    <div class="card-wrapper">
+        <lightning-card title={group.groupName} icon-name="standard:account">
+
+            <!-- ===== MODERN VIEW (DHG / WSA) ===== -->
+            <template lwc:if={isModernView}>
+
+                <!-- Header: Contact + Upsell Button -->
+                <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_small">
+                    <div class="slds-grow">
+                        <p class="slds-text-body_small slds-var-m-bottom_xx-small">
+                            <a class="slds-text-link" href="javascript:void(0)" onclick={handleContactClick}>{group.contactName}</a>
+                        </p>
+                        <div class="detail-fields">
+                            <span class="detail-field"><span class="detail-field__label">Tier</span><span class="detail-field__value">{group.tier}</span></span>
+                            <span class="detail-field"><span class="detail-field__label">Rebate</span><span class="detail-field__value">{group.rebateLevel}</span></span>
+                            <span class="detail-field"><span class="detail-field__label">Agreement</span><span class="detail-field__value">{group.agreementName}</span></span>
+                            <span class="detail-field"><span class="detail-field__label">Expiry</span><span class="detail-field__value">{group.agreementExpiry}</span></span>
+                        </div>
+                    </div>
+                    <lightning-button
+                        label="Create Expansion Opportunity"
+                        variant="brand"
+                        icon-name="utility:new"
+                        onclick={handleUpsellOpen}
+                        class="action-btn"
+                    ></lightning-button>
+                </div>
+
+                <!-- KPI Metrics Row -->
+                <div class="metrics-row">
+                    <div class="metric-tile metric-tile_clickable" title="View pipeline">
+                        <span class="metric-value">{targetAchievementPct}<span class="metric-unit">%</span></span>
+                        <span class="metric-label">Target Achievement</span>
+                        <span class="metric-sub">{revenueProgressLabel} DKK</span>
+                    </div>
+                    <div class="metric-tile metric-tile_clickable" title="View forecast">
+                        <span class="metric-value">{unitsDispensedComputed}</span>
+                        <span class="metric-label">Units Dispensed YTD</span>
+                        <span class="metric-sub">{unitProgressLabel} target</span>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-value">{group.kpis.returnRate}<span class="metric-unit">%</span></span>
+                        <span class={returnRateClass}>{returnRateLabel}</span>
+                        <span class="metric-label">Return Rate</span>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-value">
+                            <lightning-formatted-number
+                                value={group.kpis.supportCosts}
+                                format-style="currency"
+                                currency-code="DKK"
+                                maximum-fraction-digits="0"
+                            ></lightning-formatted-number>
+                        </span>
+                        <span class="metric-sub">{group.kpis.supportCostRatio}% of revenue</span>
+                        <span class="metric-label">Service Costs</span>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-value">
+                            <lightning-formatted-number
+                                value={group.kpis.avgSellingPrice}
+                                format-style="currency"
+                                currency-code="DKK"
+                                maximum-fraction-digits="0"
+                            ></lightning-formatted-number>
+                        </span>
+                        <span class="metric-label">Avg Selling Price</span>
+                    </div>
+                </div>
+
+                <!-- Related Lists -->
+                <div class="slds-var-m-top_medium related-lists">
+
+                    <!-- Child Accounts -->
+                    <article class="slds-card">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title">
+                                        <span class="slds-text-heading_small">Child Accounts ({childAccountCount})</span>
+                                    </h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <lightning-datatable
+                                key-field="id"
+                                data={childAccountRows}
+                                columns={childAccountColumns}
+                                hide-checkbox-column
+                                onrowaction={handleDatatableRowAction}
+                            ></lightning-datatable>
+                        </div>
+                    </article>
+
+                    <!-- Portfolio -->
+                    <article class="slds-card">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:product" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title">
+                                        <span class="slds-text-heading_small">Portfolio ({portfolioCount})</span>
+                                    </h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <lightning-datatable
+                                key-field="id"
+                                data={portfolioRows}
+                                columns={portfolioColumns}
+                                hide-checkbox-column
+                                onrowaction={handlePortfolioRowAction}
+                            ></lightning-datatable>
+                        </div>
+                    </article>
+
+                    <!-- Agreements -->
+                    <article class="slds-card">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:contract" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title">
+                                        <span class="slds-text-heading_small">Agreements ({agreementCount})</span>
+                                    </h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <lightning-datatable
+                                key-field="id"
+                                data={agreementRows}
+                                columns={agreementColumns}
+                                hide-checkbox-column
+                                onrowaction={handleAgreementRowAction}
+                            ></lightning-datatable>
+                        </div>
+                    </article>
+
+                    <!-- Order Volume -->
+                    <article class="slds-card">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:report" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title">
+                                        <span class="slds-text-heading_small">Order Volume</span>
+                                    </h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body slds-card__body_inner">
+                            <c-antech-reset-contract-chart reset-data={orderVolumeData}></c-antech-reset-contract-chart>
+                        </div>
+                    </article>
+
+                </div>
+
+            </template>
+
+            <!-- ===== LEGACY VIEW (VetGroup / Antech) ===== -->
+            <template lwc:if={isLegacyView}>
+
+                <!-- Header: Rollout Progress Ring -->
+                <div slot="actions" class="header-actions">
+                    <div class="score-section">
+                        <lightning-progress-ring
+                            value={rolloutPercent}
+                            variant="active-step"
+                            size="large"
+                            aria-label="Rollout progress"
+                        ></lightning-progress-ring>
+                        <div class="score-info">
+                            <span class="score-number">{group.kpis.locationsLive}/{group.kpis.totalLocations}</span>
+                            <span class="score-label">Locations Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtitle & Badges -->
+                <div class="slds-var-m-bottom_small">
+                    <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_xx-small">
+                        {group.contactName} &middot; {group.contactTitle} &middot; {group.location} &middot; {group.employees} Employees
+                    </p>
+                    <div class="badge-row">
+                        <lightning-badge label={group.tier}></lightning-badge>
+                        <lightning-badge label={group.contractType}></lightning-badge>
+                    </div>
+                </div>
+
+                <!-- KPI Metrics Row -->
+                <div class="metrics-row">
+                    <div class="metric-tile">
+                        <span class="metric-value">
+                            <lightning-formatted-number
+                                value={group.kpis.annualSpend}
+                                format-style="currency"
+                                currency-code="EUR"
+                                maximum-fraction-digits="0"
+                            ></lightning-formatted-number>
+                        </span>
+                        <span class="metric-delta metric-delta_positive">{spendGrowth} YoY</span>
+                        <span class="metric-label">Annual Spend</span>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-value">{group.kpis.complianceRate}<span class="metric-unit">%</span></span>
+                        <span class="metric-delta metric-delta_positive">{complianceDelta} vs prior</span>
+                        <span class="metric-label">Compliance</span>
+                    </div>
+                    <div class="metric-tile">
+                        <span class="metric-value">{group.kpis.targetAchievement}<span class="metric-unit">%</span></span>
+                        <span class="metric-label">Target Achievement</span>
+                    </div>
+                    <div class="metric-tile metric-tile_alert">
+                        <span class="metric-value metric-value_alert">{group.kpis.maverickLocations}</span>
+                        <span class="metric-label">Maverick Alerts</span>
+                    </div>
+                </div>
+
+                <!-- Body: Two Columns -->
+                <div class="slds-grid slds-wrap slds-gutters slds-var-m-top_medium">
+
+                    <!-- Left Column: Tabbed Sections -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+                        <lightning-tabset>
+
+                            <lightning-tab label="Rollout Waves" icon-name="utility:target">
+                                <div class="waves-container">
+                                    <template for:each={rolloutWaveItems} for:item="wave">
+                                        <div key={wave.id} class="wave-card">
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_xx-small">
+                                                <span class="wave-name slds-grow">{wave.name}</span>
+                                                <span class={wave.statusClass}>{wave.statusLabel}</span>
+                                            </div>
+                                            <p class="wave-meta">{wave.date} &middot; {wave.progressLabel} locations</p>
+                                            <lightning-progress-bar
+                                                value={wave.progressPercent}
+                                                size="small"
+                                                variant="circular"
+                                            ></lightning-progress-bar>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-tab>
+
+                            <lightning-tab label="Locations" icon-name="utility:location">
+                                <div class="location-table">
+                                    <div class="location-header">
+                                        <span class="loc-col loc-col_rank">#</span>
+                                        <span class="loc-col loc-col_name">Location</span>
+                                        <span class="loc-col loc-col_spend">Spend</span>
+                                        <span class="loc-col loc-col_status">Status</span>
+                                        <span class="loc-col loc-col_compliant">Compliant</span>
+                                    </div>
+                                    <template for:each={locationRows} for:item="loc">
+                                        <div key={loc.id} class={loc.rowClass}>
+                                            <span class="loc-col loc-col_rank">{loc.rank}</span>
+                                            <span class="loc-col loc-col_name">
+                                                {loc.name}
+                                                <template lwc:if={loc.alert}>
+                                                    <span class="loc-alert">{loc.alert}</span>
+                                                </template>
+                                            </span>
+                                            <span class="loc-col loc-col_spend">
+                                                <lightning-formatted-number
+                                                    value={loc.spend}
+                                                    format-style="currency"
+                                                    currency-code="EUR"
+                                                    maximum-fraction-digits="0"
+                                                ></lightning-formatted-number>
+                                            </span>
+                                            <span class={loc.statusClass}>{loc.status}</span>
+                                            <span class={loc.complianceClass}>{loc.complianceLabel}</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-tab>
+
+                            <lightning-tab label="Contracts" icon-name="utility:contract">
+                                <template for:each={contractItems} for:item="contract">
+                                    <div key={contract.id} class="contract-card">
+                                        <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_xx-small">
+                                            <span class="contract-name slds-grow">{contract.name}</span>
+                                            <lightning-badge label={contract.status}></lightning-badge>
+                                        </div>
+                                        <p class="contract-meta">
+                                            Renews {contract.renewalDate} &middot;
+                                            <lightning-formatted-number
+                                                value={contract.annualValue}
+                                                format-style="currency"
+                                                currency-code="EUR"
+                                                maximum-fraction-digits="0"
+                                            ></lightning-formatted-number>/yr
+                                        </p>
+                                        <lightning-progress-bar
+                                            value={contract.progressPercent}
+                                            size="small"
+                                            variant="circular"
+                                        ></lightning-progress-bar>
+                                    </div>
+                                </template>
+                            </lightning-tab>
+
+                        </lightning-tabset>
+                    </div>
+
+                    <!-- Right Column: Timeline -->
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+                        <div class="timeline-heading slds-var-m-bottom_small">
+                            <h3 class="slds-text-title_caps">Strategic Customer Journey</h3>
+                            <span class="data-cloud-badge">Enterprise 360</span>
+                        </div>
+                        <ul class="timeline" role="list" aria-label="Strategic customer journey">
+                            <template for:each={timelineItems} for:item="item">
+                                <li key={item.id} class="timeline-item" role="listitem">
+                                    <span class={item.dotClass} aria-hidden="true"></span>
+                                    <div class="timeline-content">
+                                        <span class="timeline-date">{item.date}</span>
+                                        <p class="timeline-description">{item.description}</p>
+                                        <p class="timeline-detail">{item.detail}</p>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <p slot="footer" class="footer-text">
+                    Enterprise 360 — Unified group intelligence powered by Salesforce Data 360
+                </p>
+            </template>
+
+        </lightning-card>
+    </div>
+
+    <!-- Upsell Opportunity modal -->
+    <template lwc:if={showUpsellModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container upsell-modal">
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" variant="bare-inverse" class="slds-modal__close" onclick={handleUpsellCancel}></lightning-button-icon>
+                    <h2 class="slds-modal__title">Create Expansion Opportunity — {group.groupName}</h2>
+                </header>
+
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <div class="slds-grid slds-gutters slds-wrap slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                            <lightning-input label="Opportunity Name" value={oppName} onchange={handleOppNameChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-3">
+                            <lightning-combobox label="Stage" value={oppStage} options={stageOptions} onchange={handleStageChange}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-3 slds-var-m-top_x-small">
+                            <lightning-input type="date" label="Close Date" value={oppClose} onchange={handleCloseDateChange}></lightning-input>
+                        </div>
+                    </div>
+
+                    <h3 class="slds-text-title_caps slds-var-m-bottom_x-small">Products</h3>
+                    <template for:each={lineItems} for:item="line">
+                        <div key={line.key} class="upsell-line">
+                            <span class="upsell-line__name">{line.name}</span>
+                            <lightning-input
+                                type="number"
+                                label="Qty"
+                                value={line.qty}
+                                min="1"
+                                class="upsell-line__qty"
+                                data-key={line.key}
+                                onchange={handleQtyChange}>
+                            </lightning-input>
+                            <lightning-input
+                                type="number"
+                                label="Unit Price (DKK)"
+                                value={line.unitPrice}
+                                min="0"
+                                class="upsell-line__price"
+                                data-key={line.key}
+                                onchange={handlePriceChange}>
+                            </lightning-input>
+                            <span class="upsell-line__total">DKK {line.lineTotal}</span>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                variant="bare"
+                                size="small"
+                                alternative-text="Remove"
+                                data-key={line.key}
+                                onclick={handleRemoveLine}>
+                            </lightning-button-icon>
+                        </div>
+                    </template>
+
+                    <template lwc:if={canAddProduct}>
+                        <lightning-combobox
+                            label="Add product"
+                            placeholder="— select product —"
+                            options={productOptions}
+                            value=""
+                            onchange={handleAddProduct}
+                            class="slds-var-m-top_x-small">
+                        </lightning-combobox>
+                    </template>
+
+                    <div class="upsell-total slds-var-m-top_small">
+                        <span class="upsell-total__label">Total</span>
+                        <span class="upsell-total__value">{upsellTotalLabel}</span>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleUpsellCancel}></lightning-button>
+                    <lightning-button
+                        label="Create Opportunity"
+                        variant="brand"
+                        onclick={handleUpsellConfirm}
+                        class="slds-var-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

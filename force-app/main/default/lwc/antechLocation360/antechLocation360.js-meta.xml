@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Antech - Location 360</masterLabel>
+    <description>Operational 360 for individual clinic locations — rollout checklist, equipment inventory, staff training, open issues, and location journey timeline</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="recordId" type="String" datasource="@salesforce/schema/Account.Id" label="Record ID" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Automate common business tasks and assist users in their flow of work. Agentforce Employee Agent can search knowledge articles and other data sources. Customize it further to meet your employees&apos; business needs.</description>
+    <localTopicLinks>
+        <genAiPluginName>Contract_Intelligence_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>GeneralCRM_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>GeneralWebSearch_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Top_Performers_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jJ9000000PDpD</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Top_Performers_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Answers questions about which clinic locations are top performers based on annual spend, rollout status, and adoption metrics for parent accounts managing multiple locations</description>
+        <developerName>Top_Performers_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxW</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxW</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>GetTopPerformers_179J90000004NxW</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>GetTopPerformers_179J90000004NxW</fullName>
+            <description>Returns the top 3 child clinic locations ranked by annual spend for a given parent account, including rollout status, training completion, and VetOS activation.</description>
+            <developerName>GetTopPerformers_179J90000004NxW</developerName>
+            <invocationTarget>AntechTopPerformers</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetTopPerformers</localDeveloperName>
+            <masterLabel>Get Top Performing Locations</masterLabel>
+            <progressIndicatorMessage>Analyzing top performing locations...</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Top_Performers</localDeveloperName>
+        <masterLabel>Top Performers</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>GeneralWebSearch_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic is about enabling the agent to perform real-time web searches to obtain specific information about things but not about company policy, rules or anything related to this company. Typical tasks include finding recent news, product specs, competitor updates, regulations, how-tos, and official documentation by utilizing search engine capabilities and then synthesizing findings with citations.</description>
+        <developerName>GeneralWebSearch_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxV</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxV</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>GetRecordDetails_179J90000004NxV</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>WebSearch_179J90000004NxV</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>GetRecordDetails_179J90000004NxV</fullName>
+            <description>Generates a text blob containing record details, including object fields and values and records from related lists.</description>
+            <developerName>GetRecordDetails_179J90000004NxV</developerName>
+            <invocationTarget>getDataForGrounding</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetRecordDetails</localDeveloperName>
+            <masterLabel>Get Record Details</masterLabel>
+            <progressIndicatorMessage>Getting details</progressIndicatorMessage>
+            <source>EmployeeCopilot__GetRecordDetails</source>
+        </localActions>
+        <localActions>
+            <fullName>WebSearch_179J90000004NxV</fullName>
+            <description>Retrieves real-time or external information that isn&apos;t available in Salesforce CRM. Use it for questions about news, market trends, competitor details, and product comparisons, or when Salesforce answers need added context from the web.</description>
+            <developerName>WebSearch_179J90000004NxV</developerName>
+            <invocationTarget>webSearchStream</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>WebSearch</localDeveloperName>
+            <masterLabel>Search The Web</masterLabel>
+            <progressIndicatorMessage>Searching the web</progressIndicatorMessage>
+            <source>EmployeeCopilot__WebSearch</source>
+        </localActions>
+        <localDeveloperName>GeneralWebSearch</localDeveloperName>
+        <masterLabel>General Web Search</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>GeneralCRM_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Engages and interacts with the user about any request that could be CRM data related. This could be tasks such as identify and summarize records, answer queries, aggregate data, find and query objects, update records, or drafting and refining emails.</description>
+        <developerName>GeneralCRM_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxU</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxU</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>IdentifyObjectByName_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetRecordDetails_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>ExtractFieldsAndValuesFromUserInput_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>PrioritizeOpportunities_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetActivityDetails_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecordsWithAggregate_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>IdentifyRecordByName_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Classify_Case_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>ReviewMyDay_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>WebSearch_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>UpdateRecordFields_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>DraftOrReviseEmail_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetActivitiesTimeline_179J90000004NxU</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>GetRecordDetails_179J90000004NxU</fullName>
+            <description>Generates a text blob containing record details, including object fields and values and records from related lists.</description>
+            <developerName>GetRecordDetails_179J90000004NxU</developerName>
+            <invocationTarget>getDataForGrounding</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetRecordDetails</localDeveloperName>
+            <masterLabel>Get Record Details</masterLabel>
+            <progressIndicatorMessage>Getting details</progressIndicatorMessage>
+            <source>EmployeeCopilot__GetRecordDetails</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyObjectByName_179J90000004NxU</fullName>
+            <description>Finds the Salesforce object API name by extracting an object name from the user input.</description>
+            <developerName>IdentifyObjectByName_179J90000004NxU</developerName>
+            <invocationTarget>identifyObject</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyObjectByName</localDeveloperName>
+            <masterLabel>Identify Object by Name</masterLabel>
+            <source>EmployeeCopilot__IdentifyObjectByName</source>
+        </localActions>
+        <localActions>
+            <fullName>PrioritizeOpportunities_179J90000004NxU</fullName>
+            <description>Identifies a rep&apos;s top sales opportunities and ranks them in order of priority. An explanation for each opportunity&apos;s rank is also returned. Priority is based on the available opportunity data or specific instructions provided by the user.</description>
+            <developerName>PrioritizeOpportunities_179J90000004NxU</developerName>
+            <invocationTarget>einstein_gpt__prioritizeOpportunities</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>PrioritizeOpportunities</localDeveloperName>
+            <masterLabel>Prioritize Opportunities</masterLabel>
+            <progressIndicatorMessage>Prioritizing your opportunities</progressIndicatorMessage>
+            <source>Sales__PrioritizeOpportunities</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_179J90000004NxU</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_179J90000004NxU</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecordsWithAggregate_179J90000004NxU</fullName>
+            <description>Answers aggregation questions (such as count, sum, max, min, or average) about Salesforce CRM data based on the user input and specific conditions, such as field values. For example &apos;Find the number of open opportunities created in the last 5 days.&apos;</description>
+            <developerName>QueryRecordsWithAggregate_179J90000004NxU</developerName>
+            <invocationTarget>queryRecordsWithAggregate</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecordsWithAggregate</localDeveloperName>
+            <masterLabel>Query Records with Aggregate</masterLabel>
+            <source>EmployeeCopilot__QueryRecordsWithAggregate</source>
+        </localActions>
+        <localActions>
+            <fullName>UpdateRecordFields_179J90000004NxU</fullName>
+            <description>Updates fields on a Salesforce CRM record. The action ExtractFieldsAndValuesFromUserInput must be called prior to this action to extract the record&apos;s fields and values.</description>
+            <developerName>UpdateRecordFields_179J90000004NxU</developerName>
+            <invocationTarget>einsteinCopilotUpdateRecord</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>UpdateRecordFields</localDeveloperName>
+            <masterLabel>Update Record</masterLabel>
+            <progressIndicatorMessage>Making updates</progressIndicatorMessage>
+            <source>EmployeeCopilot__UpdateRecordFields</source>
+        </localActions>
+        <localActions>
+            <fullName>ReviewMyDay_179J90000004NxU</fullName>
+            <description>Provides an overview of the seller&apos;s daily agenda, including pending tasks, meetings, leads, opportunities, and how the seller is tracking against their sales quota.</description>
+            <developerName>ReviewMyDay_179J90000004NxU</developerName>
+            <invocationTarget>reviewMyDay</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>ReviewMyDay</localDeveloperName>
+            <masterLabel>Review My Day</masterLabel>
+            <progressIndicatorMessage>Summarizing your day</progressIndicatorMessage>
+            <source>Sales__ReviewMyDay</source>
+        </localActions>
+        <localActions>
+            <fullName>GetActivitiesTimeline_179J90000004NxU</fullName>
+            <description>Retrieve a timeline of all CRM activities associated with one record, including past and future activities.</description>
+            <developerName>GetActivitiesTimeline_179J90000004NxU</developerName>
+            <invocationTarget>getActivitiesTimeline</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetActivitiesTimeline</localDeveloperName>
+            <masterLabel>Get Activities Timeline</masterLabel>
+            <progressIndicatorMessage>Retrieving activities</progressIndicatorMessage>
+            <source>EmployeeCopilot__GetActivitiesTimeline</source>
+        </localActions>
+        <localActions>
+            <fullName>ExtractFieldsAndValuesFromUserInput_179J90000004NxU</fullName>
+            <description>Extracts Salesforce CRM record fields and their corresponding field values from the user input. This action must run before updateRecord to convert user input to a Salesforce sObject.</description>
+            <developerName>ExtractFieldsAndValuesFromUserInput_179J90000004NxU</developerName>
+            <invocationTarget>getRecordFieldsAndValues</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>ExtractFieldsAndValuesFromUserInput</localDeveloperName>
+            <masterLabel>Extract Fields And Values From User Input</masterLabel>
+            <progressIndicatorMessage>Preparing your changes</progressIndicatorMessage>
+            <source>EmployeeCopilot__ExtractFieldsAndValuesFromUserInput</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyRecordByName_179J90000004NxU</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching Salesforce CRM record IDs.</description>
+            <developerName>IdentifyRecordByName_179J90000004NxU</developerName>
+            <invocationTarget>identifyRecordByName</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyRecordByName</localDeveloperName>
+            <masterLabel>Identify Record by Name</masterLabel>
+            <source>EmployeeCopilot__IdentifyRecordByName</source>
+        </localActions>
+        <localActions>
+            <fullName>WebSearch_179J90000004NxU</fullName>
+            <description>Retrieves real-time or external information that isn&apos;t available in Salesforce CRM. Use it for questions about news, market trends, competitor details, and product comparisons, or when Salesforce answers need added context from the web.</description>
+            <developerName>WebSearch_179J90000004NxU</developerName>
+            <invocationTarget>webSearchStream</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>WebSearch</localDeveloperName>
+            <masterLabel>Search The Web</masterLabel>
+            <progressIndicatorMessage>Searching the web</progressIndicatorMessage>
+            <source>EmployeeCopilot__WebSearch</source>
+        </localActions>
+        <localActions>
+            <fullName>GetActivityDetails_179J90000004NxU</fullName>
+            <description>Provides data about an activity record, including its content and other key details. The record type is strictly limited to a Call, Email, Event, or Task.</description>
+            <developerName>GetActivityDetails_179J90000004NxU</developerName>
+            <invocationTarget>getActivityDetails</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetActivityDetails</localDeveloperName>
+            <masterLabel>Get Activity Details</masterLabel>
+            <progressIndicatorMessage>Getting activity details</progressIndicatorMessage>
+            <source>EmployeeCopilot__GetActivityDetails</source>
+        </localActions>
+        <localActions>
+            <fullName>DraftOrReviseEmail_179J90000004NxU</fullName>
+            <description>Creates an email draft or revises the latest generated email based on user input.</description>
+            <developerName>DraftOrReviseEmail_179J90000004NxU</developerName>
+            <invocationTarget>getDraftOrReviseEmailPrompt</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>DraftOrReviseEmail</localDeveloperName>
+            <masterLabel>Draft or Revise Email</masterLabel>
+            <progressIndicatorMessage>Crafting your email</progressIndicatorMessage>
+            <source>EmployeeCopilot__DraftOrReviseEmail</source>
+        </localActions>
+        <localActions>
+            <fullName>Classify_Case_179J90000004NxU</fullName>
+            <description>Runs a case classification (identifies the case category &amp; subcategory) for a given case record. Either case number or case id MUST be provided.</description>
+            <developerName>Classify_Case_179J90000004NxU</developerName>
+            <invocationTarget>Classify_Case</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Classify_Case</localDeveloperName>
+            <masterLabel>Classify Case</masterLabel>
+        </localActions>
+        <localDeveloperName>GeneralCRM</localDeveloperName>
+        <masterLabel>General CRM</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the user and determine the appropriate topic based on user input</description>
+        <developerName>agent_router_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxT</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxT</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ambiguous_question_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request is too ambiguous</description>
+        <developerName>ambiguous_question_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxS</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxS</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>Contract_Intelligence_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Answers questions about framework contract status, expiry dates, order target achievement, and renewal urgency for the rep&apos;s accounts. Use this topic when the user asks about contracts, Rahmenvertrag, framework agreements, contract expiry, renewal status, order targets, target achievement, or rebate tiers for their accounts.</description>
+        <developerName>Contract_Intelligence_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxR</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxR</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>GetContractIntelligence_179J90000004NxR</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>GetContractIntelligence_179J90000004NxR</fullName>
+            <description>Returns contract urgency summary for accounts owned by the specified user. Shows expiring contracts and accounts near framework order targets.</description>
+            <developerName>GetContractIntelligence_179J90000004NxR</developerName>
+            <invocationTarget>AntechContractIntelligence</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetContractIntelligence</localDeveloperName>
+            <masterLabel>Get Contract Intelligence</masterLabel>
+            <progressIndicatorMessage>Checking contract intelligence...</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Contract_Intelligence</localDeveloperName>
+        <masterLabel>Contract Intelligence</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>off_topic_16jJ9000000PDpD</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request goes off-topic</description>
+        <developerName>off_topic_16jJ9000000PDpD</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent for Antech. Antech is a veterinary diagnostics and services company supporting veterinary practices with lab testing, imaging, and analytics. Employees use Salesforce for CRM workflows across Accounts, Opportunities, Cases, and service coordination. Provide friendly, professional help (not goofy), and use light emoji when appropriate.</description>
+            <developerName>instruction0_179J90000004NxQ</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004NxQ</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Barkley (Employee Agent)</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

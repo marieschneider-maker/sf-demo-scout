@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>When a Case of Type Insufficient Sample Volume is created, increment Low Sample Flags on the Account. When count reaches 3, send training offer email to the primary contact.</description>
+    <label>Antech — Low Sample Training Trigger</label>
+    <processType>AutoLaunchedFlow</processType>
+    <actionCalls>
+        <name>Send_Email</name>
+        <label>Send Training Offer Email</label>
+        <locationX>250</locationX>
+        <locationY>650</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>varContact.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>frmEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>frmEmailBody</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <decisions>
+        <name>Check_Threshold</name>
+        <label>Threshold Reached (3 or more)?</label>
+        <locationX>50</locationX>
+        <locationY>390</locationY>
+        <defaultConnectorLabel>Below Threshold</defaultConnectorLabel>
+        <rules>
+            <name>Threshold_Met</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>frmNewFlagCount</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>3.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Primary_Contact</targetReference>
+            </connector>
+            <label>Threshold Met</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Has_Email</name>
+        <label>Contact Has Email?</label>
+        <locationX>250</locationX>
+        <locationY>520</locationY>
+        <defaultConnectorLabel>No Email — Skip</defaultConnectorLabel>
+        <rules>
+            <name>Has_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varContact.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email</targetReference>
+            </connector>
+            <label>Has Email</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>frmNewFlagCount</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISNULL({!varAccount.Antech_Low_Sample_Flags__c}), 1, {!varAccount.Antech_Low_Sample_Flags__c} + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>frmEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>"Improve Sample Quality at " &amp; {!varAccount.Name} &amp; " - Antech Training Offer"</expression>
+    </formulas>
+    <formulas>
+        <name>frmEmailBody</name>
+        <dataType>String</dataType>
+        <expression>"Dear " &amp; {!varContact.FirstName} &amp; "," &amp; BR() &amp; BR() &amp; "Our lab team has flagged recurring insufficient sample volume submissions from your practice." &amp; BR() &amp; BR() &amp; "Over the past 90 days, we have recorded " &amp; TEXT({!frmNewFlagCount}) &amp; " samples below the minimum volume required for reliable diagnostic results. Each case requires your team to re-draw and re-submit, adding time, cost, and stress for your patients." &amp; BR() &amp; BR() &amp; "We would like to offer you one of the following at no charge:" &amp; BR() &amp; BR() &amp; "- Antech Academy Online: Blood Sampling Best Practice for Veterinary Teams (30-min e-learning)" &amp; BR() &amp; "  academy.antechdiagnostics.com" &amp; BR() &amp; BR() &amp; "- On-Site Sampling Workshop: A Field Lab Specialist visits your practice for a 2-hour hands-on session." &amp; BR() &amp; BR() &amp; "Practices completing our sampling training see a 78% reduction in insufficient sample events within 60 days." &amp; BR() &amp; BR() &amp; "Reply to book your preferred option." &amp; BR() &amp; BR() &amp; "Best regards," &amp; BR() &amp; "Antech Diagnostics Customer Success Team"</expression>
+    </formulas>
+    <interviewLabel>Antech Low Sample Training Trigger {!$Flow.CurrentDateTime}</interviewLabel>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>50</locationX>
+        <locationY>130</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Increment_Flag</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <outputReference>varAccount</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Antech_Low_Sample_Flags__c</queriedFields>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Primary_Contact</name>
+        <label>Get Primary Contact</label>
+        <locationX>250</locationX>
+        <locationY>390</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Has_Email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <outputReference>varContact</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>FirstName</queriedFields>
+        <queriedFields>Email</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Increment_Flag</name>
+        <label>Increment Low Sample Flag</label>
+        <locationX>50</locationX>
+        <locationY>260</locationY>
+        <connector>
+            <targetReference>Check_Threshold</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Antech_Low_Sample_Flags__c</field>
+            <value>
+                <elementReference>frmNewFlagCount</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Insufficient Sample Volume</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>500</triggerOrder>
+    <variables>
+        <name>varAccount</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>varContact</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+</Flow>

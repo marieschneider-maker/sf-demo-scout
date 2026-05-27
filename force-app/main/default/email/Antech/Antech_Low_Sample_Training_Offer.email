@@ -1,0 +1,21 @@
+Dear {!Contact.FirstName},
+
+Our lab team has flagged recurring insufficient sample volume submissions from your practice.
+
+Over the past 90 days, we have received {!Account.Antech_Low_Sample_Flags__c} samples that were below the minimum volume required for reliable diagnostic results. Each case requires your team to re-draw and re-submit — adding time, cost, and stress for your patients.
+
+The good news: this is highly preventable with the right technique.
+
+We would like to offer you one of the following at no charge:
+
+  • Antech Academy Online: "Blood Sampling Best Practice for Veterinary Teams" (30-min e-learning, available immediately)
+    academy.antechdiagnostics.com
+
+  • On-Site Sampling Workshop: One of our Field Lab Specialists visits your practice for a 2-hour hands-on session with your entire team.
+
+Practices that have completed our sampling training see a 78% reduction in insufficient sample events within 60 days.
+
+Please reply to this email or call your Antech Customer Success Manager to book your preferred option.
+
+Best regards,
+Antech Diagnostics Customer Success Team

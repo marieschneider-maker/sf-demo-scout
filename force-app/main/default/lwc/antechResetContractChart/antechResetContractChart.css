@@ -1,0 +1,109 @@
+.reset-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+}
+.reset-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #3e3e3c;
+}
+.reset-subtitle {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+.ratio-row {
+    display: flex;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    margin: 0 0 0.75rem;
+}
+.ratio-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.625rem 0.5rem;
+    border-right: 1px solid #e5e5e5;
+    text-align: center;
+}
+.ratio-block:last-child {
+    border-right: none;
+}
+.ratio-value,
+.ratio-value_good,
+.ratio-value_warn,
+.ratio-value_alert,
+.ratio-num {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #181818;
+    line-height: 1.25;
+}
+.ratio-desc {
+    font-size: 0.6875rem;
+    color: #706e6b;
+    margin-top: 0.2rem;
+    line-height: 1.3;
+}
+.chart-outer {
+    position: relative;
+    height: 190px;
+}
+.reset-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+.chart-tooltip {
+    display: none;
+    position: absolute;
+    background: rgba(3,45,96,0.92);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    padding: 0.4rem 0.65rem;
+    border-radius: 5px;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.tt-sub  { opacity: 0.78; font-size: 0.6875rem; }
+.tt-diff { font-weight: 600; font-size: 0.6875rem; }
+.tt-good { color: #7ee8b0; }
+.tt-warn { color: #ffc87a; }
+.legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.5rem;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.6875rem;
+    color: #706e6b;
+}
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.legend-dot_bar_good { background: rgba(21,137,87,0.82); }
+.legend-dot_bar_warn { background: rgba(255,140,0,0.82); }
+.legend-line {
+    width: 20px;
+    height: 0;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.legend-line_soll  { border-top: 2px dashed #032d60; }
+.legend-line_trend { border-top: 2px dashed rgba(194,57,52,0.85); }

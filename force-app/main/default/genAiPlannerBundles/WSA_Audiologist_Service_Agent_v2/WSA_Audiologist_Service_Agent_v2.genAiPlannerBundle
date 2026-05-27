@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>I help audiologists look up device information, answer product questions, and initiate device returns and replacements.</description>
+    <localTopicLinks>
+        <genAiPluginName>WSA_Device_Lookup_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>WSA_FAQ_And_Handover_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>WSA_Return_Initiation_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>escalation_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jJ9000000PE7X</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>off_topic_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when the audiologist&apos;s request is outside the WSA Device Assistant&apos;s scope.</description>
+        <developerName>off_topic_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od2</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od2</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ambiguous_question_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Ask for clarification when the audiologist&apos;s request is too vague to route accurately.</description>
+        <developerName>ambiguous_question_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od1</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od1</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>WSA_FAQ_And_Handover_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Answer common questions about hearing aid issues using knowledge articles, and hand over to a human agent for complex questions or new orders.</description>
+        <developerName>WSA_FAQ_And_Handover_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od0</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od0</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>WSA_FAQ_And_Handover</localDeveloperName>
+        <masterLabel>FAQ and Handover</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>escalation_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles requests from audiologists who want to transfer their conversation to a live WSA support representative.</description>
+        <developerName>escalation_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od6</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od6</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>escalation</localDeveloperName>
+        <masterLabel>Escalation</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>topic_selector_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the audiologist and route to the appropriate topic: device lookup, return initiation, FAQ/troubleshooting, or escalation.</description>
+        <developerName>topic_selector_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od5</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od5</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>WSA_Return_Initiation_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>When the audiologist requests a return or replacement, create a support case and return order, and provide the return label in chat.</description>
+        <developerName>WSA_Return_Initiation_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od4</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od4</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>create_return_179J90000004Od4</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>create_return_179J90000004Od4</fullName>
+            <description>Creates a high-priority Case and ReturnOrder for the device being returned or replaced.</description>
+            <developerName>create_return_179J90000004Od4</developerName>
+            <invocationTarget>WSA_CreateCaseAndReturnOrder</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_return</localDeveloperName>
+            <masterLabel>Create Return</masterLabel>
+        </localActions>
+        <localDeveloperName>WSA_Return_Initiation</localDeveloperName>
+        <masterLabel>Return Initiation</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>WSA_Device_Lookup_16jJ9000000PE7X</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Identify which hearing aid device the audiologist is referring to, confirm asset details, and surface warranty status and IoT health data.</description>
+        <developerName>WSA_Device_Lookup_16jJ9000000PE7X</developerName>
+        <genAiPluginInstructions>
+            <description>You are a professional service assistant for WSA audiologists. You help audiologists identify patient hearing aid devices, surface warranty and health data, answer troubleshooting questions using knowledge articles, and initiate device returns and replacements. Be concise, accurate, and professional. Always confirm device identity before taking any action. Never fabricate device data or case numbers.</description>
+            <developerName>instruction0_179J90000004Od3</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Od3</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>lookup_asset_179J90000004Od3</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>lookup_asset_179J90000004Od3</fullName>
+            <description>Search for an asset by account name fragment or serial number. Returns device details including health score and warranty status.</description>
+            <developerName>lookup_asset_179J90000004Od3</developerName>
+            <invocationTarget>WSA_LookupAsset</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>lookup_asset</localDeveloperName>
+            <masterLabel>Lookup Asset</masterLabel>
+        </localActions>
+        <localDeveloperName>WSA_Device_Lookup</localDeveloperName>
+        <masterLabel>Device Lookup</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>WSA Audiologist Service Agent</masterLabel>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <outboundRouteConfigs>
+            <escalationMessage>Connecting you with a WSA support representative now. Please hold.</escalationMessage>
+            <outboundRouteName>SDO_Service_MIAW_Omni_Flow</outboundRouteName>
+            <outboundRouteType>OmniChannelFlow</outboundRouteType>
+        </outboundRouteConfigs>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

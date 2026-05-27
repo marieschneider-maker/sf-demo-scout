@@ -1,0 +1,43 @@
+.coaching-moment-card.regular{
+    grid-template-columns: auto 150px;
+    grid-template-rows: auto;
+    grid-template-areas:
+        "title image"
+        "description image"
+        "actionButton image";
+}
+.coaching-moment-card{
+    border: var(--slds-g-sizing-border-4) solid var(--slds-g-color-border-accent-2);
+    border-radius: var(--slds-g-radius-border-4, var(--lwc-borderRadiusLarge));
+    background: var(--slds-g-color-surface-1);
+    margin: 0;
+    padding: var(--slds-g-spacing-5);
+    display: grid;
+    row-gap: var(--slds-g-spacing-4);
+    column-gap: var(--slds-g-spacing-4);
+}
+.coaching-moment-card.regular .image {
+    margin-left: auto;
+}
+.image {
+    grid-area: image;
+}
+.image img {
+    height: 150px;
+}
+.title {
+    grid-area: title;
+    font-size: var(--slds-g-font-scale-4);
+    line-height: var(--slds-g-font-scale-4);
+    color: var(--slds-g-color-on-surface-3);
+}
+.description{
+    grid-area: description;
+    font-size: var(--slds-g-font-scale-1);
+    color: var(--slds-g-color-on-surface-2);
+}
+.action-button {
+    grid-area: actionButton;
+    width: fit-content;
+    height: fit-content;
+}

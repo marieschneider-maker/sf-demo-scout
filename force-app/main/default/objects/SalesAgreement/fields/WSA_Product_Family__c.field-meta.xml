@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WSA_Product_Family__c</fullName>
+    <label>WSA Product Family</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <valueSet>
+        <restricted>false</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Signia</fullName>
+                <default>false</default>
+                <label>Signia</label>
+            </value>
+            <value>
+                <fullName>Widex</fullName>
+                <default>false</default>
+                <label>Widex</label>
+            </value>
+            <value>
+                <fullName>Accessories</fullName>
+                <default>false</default>
+                <label>Accessories</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

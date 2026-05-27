@@ -1,0 +1,63 @@
+{
+  "required" : [ "accountId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "accountId" : {
+      "title" : "Account Id",
+      "description" : "The Salesforce Account ID to update",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "competitiveThreat" : {
+      "title" : "Competitive Threat",
+      "description" : "Competitive threat level: Low, Medium, or High",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "installedEquipment" : {
+      "title" : "Installed Equipment",
+      "description" : "Description of installed hearing aid equipment at the customer site",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "lastVisitDate" : {
+      "title" : "Last Visit Date",
+      "description" : "Date of the visit in YYYY-MM-DD format",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "nextVisitRecommended" : {
+      "title" : "Next Visit Recommended",
+      "description" : "Recommended date for next visit in YYYY-MM-DD format",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "renewalStatus" : {
+      "title" : "Renewal Status",
+      "description" : "Contract renewal status: Active, Expiring Soon, Expired, or Renewed",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "revenuePotential" : {
+      "title" : "Revenue Potential",
+      "description" : "Estimated annual revenue potential as a number",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "territoryCode" : {
+      "title" : "Territory Code",
+      "description" : "Territory code for the account, max 10 characters",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

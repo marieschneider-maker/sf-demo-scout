@@ -1,0 +1,21 @@
+<template>
+
+    <div class="coaching-moment-card regular">
+        <div class="image slds-grid_vertical-align-center"><img class="slds-align_absolute-center" alt=""
+                src={einsteinCoachCard}></div>
+        <h2 class="title">{dynamicTitle}</h2>
+        <p class="description">{dynamicDescription}</p>
+        <lightning-button label="Start" title="Start action" icon-name="utility:sparkles"
+            class="action-button" onclick={openPracticeModal}
+            
+            data-tracking="true"
+            data-tracking-id={NANOID}
+            data-tracking-dom-event="click"
+            data-tracking-version={VERSION}
+            data-tracking-type="reporting"
+            data-tracking-event="conversion"
+            data-tracking-action="Einstein Agentforce Coaching"
+            data-tracking-delay="10"
+            data-tracking-minutes-saved="10"></lightning-button>
+    </div>
+</template>

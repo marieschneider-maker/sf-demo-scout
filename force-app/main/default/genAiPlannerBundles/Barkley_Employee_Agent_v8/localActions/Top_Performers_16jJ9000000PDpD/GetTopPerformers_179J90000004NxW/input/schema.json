@@ -1,0 +1,14 @@
+{
+  "required" : [ "parentAccountId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "parentAccountId" : {
+      "title" : "Parent Account ID",
+      "description" : "The Salesforce ID of the parent account whose child locations will be ranked",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

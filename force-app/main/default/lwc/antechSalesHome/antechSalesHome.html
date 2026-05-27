@@ -1,0 +1,142 @@
+<template>
+
+    <!-- Greeting + KPI strip -->
+    <lightning-card icon-name="standard:home" title={greeting}>
+        <p slot="footer" class="slds-text-body_small slds-text-color_weak slds-var-p-horizontal_medium">{todayDate}</p>
+
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+            <div class="kpi-strip">
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">
+                        <lightning-formatted-number value={pipelineValue} format-style="currency" currency-code={pipelineCurrency} maximum-fraction-digits="0"></lightning-formatted-number>
+                    </p>
+                    <p class="slds-text-body_small slds-text-color_weak">Pipeline</p>
+                </div>
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">7</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Open Opportunities</p>
+                </div>
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">12<span class="slds-text-body_regular slds-text-color_weak">/20</span></p>
+                    <lightning-progress-bar value="60" size="x-small"></lightning-progress-bar>
+                    <p class="slds-text-body_small slds-text-color_weak">Visits in May</p>
+                </div>
+                <div class="kpi-tile kpi-tile_alert">
+                    <p class="slds-text-heading_medium kpi-value_alert">3</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Reactivation Signals</p>
+                </div>
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">2</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Contracts Due</p>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+
+    <!-- Two-column body -->
+    <div class="slds-grid slds-wrap slds-gutters slds-var-m-top_small">
+
+        <!-- Left: Today's visits + Tasks -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+
+            <!-- Today's Visits — live from calendar -->
+            <lightning-card icon-name="standard:event" title="Today's Visits">
+                <div slot="actions">
+                    <lightning-badge label={visitCountLabel}></lightning-badge>
+                </div>
+                <template lwc:if={visitsLoading}>
+                    <div class="slds-var-p-around_medium slds-text-align_center">
+                        <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:elseif={noVisitsToday}>
+                    <div class="slds-var-p-around_medium slds-text-align_center">
+                        <p class="slds-text-body_small slds-text-color_weak">No visits scheduled today. Use the Visit Planner to plan your route.</p>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+                        <template for:each={todayVisits} for:item="visit">
+                            <div key={visit.id} class="visit-row">
+                                <div class="visit-time slds-text-body_regular slds-text-color_brand">{visit.startTime}</div>
+                                <div class="slds-grow">
+                                    <p class="slds-text-body_regular">
+                                        <a class="slds-text-link" data-id={visit.accountId} onclick={navigateToAccount}><strong>{visit.accountName}</strong></a>
+                                    </p>
+                                    <p class="slds-text-body_small slds-text-color_weak">{visit.street} · {visit.city}</p>
+                                    <p class="slds-text-body_small slds-text-color_weak">{visit.description}</p>
+                                </div>
+                                <lightning-badge label="Visit"></lightning-badge>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </lightning-card>
+
+            <!-- Open Tasks -->
+            <div class="slds-var-m-top_small">
+                <lightning-card icon-name="standard:task" title="Open Tasks">
+                    <div slot="actions">
+                        <lightning-button-icon icon-name="utility:add" variant="border-filled" size="small" title="New Task" onclick={navigateToNewTask}></lightning-button-icon>
+                    </div>
+                    <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+                        <template for:each={openTasks} for:item="task">
+                            <div key={task.id} class="task-row">
+                                <div class={task.priorityBarClass}></div>
+                                <div class="slds-grow">
+                                    <p class="slds-text-body_regular">
+                                        <a class="slds-text-link" data-id={task.accountId} onclick={navigateToAccount}>{task.subject}</a>
+                                    </p>
+                                    <p class="slds-text-body_small slds-text-color_weak">{task.account} · Due: {task.due}</p>
+                                </div>
+                                <lightning-button-icon
+                                    icon-name="utility:check"
+                                    variant="border-filled"
+                                    size="small"
+                                    title="Mark complete"
+                                    data-id={task.id}
+                                    onclick={handleCompleteTask}
+                                ></lightning-button-icon>
+                            </div>
+                        </template>
+                        <template lwc:if={allTasksDone}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-text-align_center slds-var-p-vertical_small">All tasks complete ✓</p>
+                        </template>
+                    </div>
+                </lightning-card>
+            </div>
+
+        </div>
+
+        <!-- Right: Key Accounts -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+            <lightning-card icon-name="standard:account" title={keyAccountsTitle}>
+                <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+                    <template for:each={accounts} for:item="acc">
+                        <div key={acc.id} class="account-row">
+                            <lightning-progress-ring value={acc.engagementScore} variant="active-step" size="medium"></lightning-progress-ring>
+                            <div class="slds-grow slds-var-m-left_small">
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                    <template lwc:if={acc.hasLink}>
+                                        <a class="slds-text-link slds-text-body_regular" data-id={acc.accountId} onclick={navigateToAccount}><strong>{acc.name}</strong></a>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="slds-text-body_regular"><strong>{acc.name}</strong></span>
+                                    </template>
+                                    <lightning-badge label={acc.type} class="slds-var-m-left_x-small"></lightning-badge>
+                                </div>
+                                <p class="slds-text-body_small slds-text-color_weak">{acc.subtitle}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">{acc.kpi} · {acc.kpi2}</p>
+                                <template lwc:if={acc.resetLabel}>
+                                    <span class={acc.resetClass}>{acc.resetLabel}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </lightning-card>
+        </div>
+
+    </div>
+
+</template>

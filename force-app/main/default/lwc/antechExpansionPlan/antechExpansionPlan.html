@@ -1,0 +1,237 @@
+<template>
+    <div class="card-wrapper">
+        <lightning-card title="Expansion Plan" icon-name="standard:account">
+
+            <template lwc:if={isLoading}>
+                <div class="slds-var-p-around_medium slds-text-align_center">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="slds-var-p-around_medium">
+                    <p class="slds-text-body_small slds-text-color_weak">Could not load expansion data.</p>
+                </div>
+            </template>
+
+            <template lwc:else>
+
+                <!-- KPI Strip -->
+                <div class="kpi-strip slds-var-p-horizontal_medium slds-var-p-top_small slds-var-p-bottom_small">
+                    <div class="kpi-tile">
+                        <p class="kpi-value">{data.totalActiveLocations}</p>
+                        <p class="kpi-label">Active Locations</p>
+                    </div>
+                    <div class="kpi-tile">
+                        <p class="kpi-value kpi-value_revenue">{totalActiveSpendFormatted}</p>
+                        <p class="kpi-label">Current Annual Revenue</p>
+                    </div>
+                    <div class="kpi-tile kpi-tile_prospect">
+                        <p class="kpi-value kpi-value_prospect">{data.totalProspectLocations}</p>
+                        <p class="kpi-label">Prospect Locations</p>
+                    </div>
+                    <div class="kpi-tile kpi-tile_prospect">
+                        <p class="kpi-value kpi-value_prospect">{totalProspectPotentialFormatted}</p>
+                        <p class="kpi-label">Expansion Potential / yr</p>
+                    </div>
+                </div>
+
+                <!-- Tab bar -->
+                <div class="tab-bar slds-var-p-horizontal_medium">
+                    <button class={prospectsTabClass} onclick={handleTabProspects}>
+                        Expansion Targets ({data.totalProspectLocations})
+                    </button>
+                    <button class={activeTabClass} onclick={handleTabActive}>
+                        Active Network ({data.totalActiveLocations})
+                    </button>
+                </div>
+
+                <!-- PROSPECTS TAB -->
+                <template lwc:if={isProspectsTab}>
+                    <div class="section slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+                        <template lwc:if={prospectRows.length}>
+                            <template for:each={prospectRows} for:item="p">
+                                <div key={p.id} class="prospect-card">
+
+                                    <!-- Header row -->
+                                    <div class="prospect-header">
+                                        <div class="prospect-title-group">
+                                            <span class="prospect-name" data-id={p.id} onclick={handleNavigate}>{p.name}</span>
+                                            <span class={p.priorityClass}>{p.expansionPriority} Priority</span>
+                                        </div>
+                                        <div class="prospect-meta">
+                                            <span class="meta-item">{p.vetCountLabel}</span>
+                                            <span class="meta-sep">·</span>
+                                            <span class="meta-item">Vendor: {p.currentVendorLabel}</span>
+                                            <span class="meta-sep">·</span>
+                                            <span class="meta-item meta-potential">{p.estimatedPotentialFormatted}/yr</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Stage progress -->
+                                    <div class="stage-track">
+                                        <template for:each={p.stageSteps} for:item="step">
+                                            <div key={step.key} class={step.stepClass}>
+                                                <div class="step-dot"></div>
+                                                <span class="step-label">{step.label}</span>
+                                            </div>
+                                        </template>
+                                        <div class="stage-line"></div>
+                                    </div>
+
+                                    <!-- Action -->
+                                    <div class="prospect-footer">
+                                        <lightning-button
+                                            label={p.buttonLabel}
+                                            variant={p.buttonVariant}
+                                            disabled={p.buttonDisabled}
+                                            size="small"
+                                            data-id={p.id}
+                                            data-name={p.name}
+                                            onclick={handleCreateOpportunity}
+                                        ></lightning-button>
+                                    </div>
+
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-body_small slds-text-color_weak slds-var-p-top_small">No prospect locations identified.</p>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- ACTIVE NETWORK TAB -->
+                <template lwc:if={isActiveTab}>
+                    <div class="section slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+                        <div class="active-table">
+                            <div class="active-header">
+                                <span class="ac ac_name">Location</span>
+                                <span class="ac ac_status">Status</span>
+                                <span class="ac ac_spend">Annual Spend</span>
+                                <span class="ac ac_vets">Vets</span>
+                                <span class="ac ac_training">Training</span>
+                                <span class="ac ac_vetos">VetOS</span>
+                                <span class="ac ac_flags">Sample Flags</span>
+                            </div>
+                            <template for:each={activeRows} for:item="a">
+                                <div key={a.id} class="active-row" data-id={a.id} onclick={handleNavigate}>
+                                    <span class="ac ac_name active-name">{a.name}</span>
+                                    <span class="ac ac_status">
+                                        <span class={a.statusClass}>{a.statusLabel}</span>
+                                    </span>
+                                    <span class="ac ac_spend active-spend">{a.annualSpendFormatted}</span>
+                                    <span class="ac ac_vets slds-text-color_weak">{a.vetCount}</span>
+                                    <span class="ac ac_training">
+                                        <lightning-icon icon-name={a.trainingIcon} size="x-small" class={a.trainingClass}></lightning-icon>
+                                    </span>
+                                    <span class="ac ac_vetos">
+                                        <lightning-icon icon-name={a.vetOSIcon} size="x-small" class={a.vetOSClass}></lightning-icon>
+                                    </span>
+                                    <span class="ac ac_flags">
+                                        <span class={a.flagsClass}>{a.flagsLabel}</span>
+                                    </span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+            </template>
+
+        </lightning-card>
+    </div>
+
+    <!-- Upsell Opportunity modal -->
+    <template lwc:if={showUpsellModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container upsell-modal">
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" variant="bare-inverse" class="slds-modal__close" onclick={handleUpsellCancel}></lightning-button-icon>
+                    <h2 class="slds-modal__title">{upsellModalTitle}</h2>
+                </header>
+
+                <div class="slds-modal__content slds-var-p-around_medium">
+
+                    <!-- Opp header fields -->
+                    <div class="slds-grid slds-gutters slds-wrap slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                            <lightning-input label="Opportunity Name" value={oppName} onchange={handleOppNameChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-3">
+                            <lightning-combobox label="Stage" value={oppStage} options={stageOptions} onchange={handleStageChange}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-3 slds-var-m-top_x-small">
+                            <lightning-input type="date" label="Close Date" value={oppClose} onchange={handleCloseDateChange}></lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Product line items -->
+                    <h3 class="slds-text-title_caps slds-var-m-bottom_x-small">Products</h3>
+                    <template for:each={lineItems} for:item="line">
+                        <div key={line.key} class="upsell-line">
+                            <span class="upsell-line__name">{line.name}</span>
+                            <lightning-input
+                                type="number"
+                                label="Qty"
+                                value={line.qty}
+                                min="1"
+                                class="upsell-line__qty"
+                                data-key={line.key}
+                                onchange={handleQtyChange}>
+                            </lightning-input>
+                            <lightning-input
+                                type="number"
+                                label="Unit Price (€)"
+                                value={line.unitPrice}
+                                min="0"
+                                class="upsell-line__price"
+                                data-key={line.key}
+                                onchange={handlePriceChange}>
+                            </lightning-input>
+                            <span class="upsell-line__total">€{line.lineTotal}</span>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                variant="bare"
+                                size="small"
+                                alternative-text="Remove"
+                                data-key={line.key}
+                                onclick={handleRemoveLine}>
+                            </lightning-button-icon>
+                        </div>
+                    </template>
+
+                    <!-- Add product picker -->
+                    <template lwc:if={canAddProduct}>
+                        <lightning-combobox
+                            label="Add product"
+                            placeholder="— select product —"
+                            options={productOptions}
+                            value=""
+                            onchange={handleAddProduct}
+                            class="slds-var-m-top_x-small">
+                        </lightning-combobox>
+                    </template>
+
+                    <!-- Total -->
+                    <div class="upsell-total slds-var-m-top_small">
+                        <span class="upsell-total__label">Total</span>
+                        <span class="upsell-total__value">{upsellTotalLabel}</span>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleUpsellCancel}></lightning-button>
+                    <lightning-button
+                        label="Create Opportunity"
+                        variant="brand"
+                        disabled={upsellSaving}
+                        onclick={handleUpsellConfirm}
+                        class="slds-var-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

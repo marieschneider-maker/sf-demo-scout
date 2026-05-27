@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WSA_My_Devices</fullName>
+    <columns>ASSET.NAME</columns>
+    <columns>ASSET.SERIAL_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ASSET.STATUS</columns>
+    <columns>ASSET.HEALTH_SCORE</columns>
+    <columns>Entitlement_Status__c</columns>
+    <columns>ASSET.PURCHASE_DATE</columns>
+    <filterScope>Mine</filterScope>
+    <label>My Devices</label>
+</ListView>

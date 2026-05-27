@@ -1,0 +1,244 @@
+:host {
+    display: block;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+.section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #706e6b;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+}
+
+.divider {
+    border-top: 1px solid #e5e5e5;
+    margin: 0 1rem;
+}
+
+/* Contact chips */
+.contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f3f3f3;
+    border-radius: 1rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+}
+
+.contact-avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: #0070d2;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3e3e3c;
+    line-height: 1.2;
+}
+
+.contact-role {
+    font-size: 0.75rem;
+    color: #706e6b;
+    line-height: 1.2;
+}
+
+/* Campaign rows */
+.campaign-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.campaign-row:last-child {
+    border-bottom: none;
+}
+
+.camp-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.camp-icon-wrap {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+.camp-details {
+    min-width: 0;
+}
+
+.camp-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3e3e3c;
+    margin: 0 0 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.camp-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.25rem;
+    flex-wrap: wrap;
+}
+
+.camp-date {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+
+.camp-reason {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin: 0;
+    font-style: italic;
+}
+
+/* Type badges */
+.badge-webinar,
+.badge-event,
+.badge-email,
+.badge-direct {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+}
+
+.badge-webinar  { background: #e8f4fd; color: #0070d2; }
+.badge-event    { background: #f4f0ff; color: #7526e3; }
+.badge-email    { background: #e8f7e8; color: #2e844a; }
+.badge-direct   { background: #fff3e0; color: #b85d00; }
+.badge-social   { background: #fce8f3; color: #9e2395; }
+.badge-web      { background: #e8f7f7; color: #006a6a; }
+.badge-default  { background: #f3f3f3; color: #706e6b; }
+
+/* Match score */
+.camp-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    width: 5rem;
+}
+
+.score {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score_high   { color: #2e844a; }
+.score_medium { color: #dd7a01; }
+.score_low    { color: #706e6b; }
+
+/* Modal contact select */
+.contact-picker-list {
+    max-height: 16rem;
+    overflow-y: auto;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+}
+
+.contact-select-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.contact-select-row:last-child {
+    border-bottom: none;
+}
+
+.contact-select-row:hover {
+    background: #f3f3f3;
+}
+
+.contact-select-row_selected {
+    background: #e8f4fd;
+    border-left: 3px solid #0070d2;
+}
+
+.picker-avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: #0070d2;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.picker-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-select-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #3e3e3c;
+}
+
+.contact-select-role {
+    font-size: 0.75rem;
+}
+
+.ocr-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    background: #e8f4fd;
+    color: #0070d2;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}

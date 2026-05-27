@@ -1,0 +1,14 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "formattedResult" : {
+      "title" : "Formatted Result",
+      "description" : "Top 3 child locations ranked by annual spend, with rollout status, training, VetOS flags, and contract value percentage",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

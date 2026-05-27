@@ -1,0 +1,146 @@
+<template>
+    <div class="card-wrapper">
+        <lightning-card title="Sales Manager Dashboard — Bavaria Region" icon-name="standard:dashboard">
+
+            <!-- KPI Strip -->
+            <div class="kpi-strip slds-var-m-bottom_small">
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">
+                        <lightning-formatted-number
+                            value={totalRevenue}
+                            format-style="currency"
+                            currency-code="EUR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </p>
+                    <p class="slds-text-body_small slds-text-color_weak">Total Revenue YTD</p>
+                </div>
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">{attainmentLabel}</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Target Attainment</p>
+                </div>
+                <div class="kpi-tile">
+                    <p class="slds-text-heading_medium">36</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Active Accounts</p>
+                </div>
+                <div class="kpi-tile kpi-tile_alert">
+                    <p class="slds-text-heading_medium kpi-value_alert">{reactivationSignals}</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Reactivation Signals</p>
+                </div>
+                <div class="kpi-tile kpi-tile_warn">
+                    <p class="slds-text-heading_medium kpi-value_warn">{expiringContracts}</p>
+                    <p class="slds-text-body_small slds-text-color_weak">Contracts Due 90d</p>
+                </div>
+            </div>
+
+            <!-- Two-column layout -->
+            <div class="slds-grid slds-wrap slds-gutters slds-var-m-top_small">
+
+                <!-- Left column: Segments + Reps -->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+                    <lightning-tabset variant="scoped">
+
+                        <!-- Revenue by Segment -->
+                        <lightning-tab label="Revenue by Segment" icon-name="utility:chart">
+                            <div class="segment-table">
+                                <div class="segment-header">
+                                    <span class="seg-col seg-col_name">Segment</span>
+                                    <span class="seg-col seg-col_accounts">Accounts</span>
+                                    <span class="seg-col seg-col_revenue">Revenue</span>
+                                    <span class="seg-col seg-col_growth">Growth</span>
+                                    <span class="seg-col seg-col_attainment">Attainment</span>
+                                    <span class="seg-col seg-col_whitespace">White Space</span>
+                                </div>
+                                <template for:each={segmentRows} for:item="seg">
+                                    <div key={seg.id} class="segment-row">
+                                        <span class="seg-col seg-col_name slds-text-body_regular">
+                                            <span class="seg-dot" style={seg.dotStyle}></span>
+                                            {seg.name}
+                                        </span>
+                                        <span class="seg-col seg-col_accounts slds-text-color_weak">{seg.accounts}</span>
+                                        <span class="seg-col seg-col_revenue">
+                                            <strong>{seg.revenueFormatted}</strong>
+                                            <span class="slds-text-body_small slds-text-color_weak"> / {seg.targetFormatted}</span>
+                                        </span>
+                                        <span class="seg-col seg-col_growth slds-text-color_success">+{seg.growth}%</span>
+                                        <div class="seg-col seg-col_attainment">
+                                            <lightning-progress-bar value={seg.progressPercent} size="small"></lightning-progress-bar>
+                                            <span class={seg.attainmentClass}>{seg.attainment}%</span>
+                                        </div>
+                                        <span class="seg-col seg-col_whitespace slds-text-color_weak">{seg.whiteSpaceScore}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-tab>
+
+                        <!-- Rep Performance -->
+                        <lightning-tab label="Rep Performance" icon-name="utility:people">
+                            <div class="rep-table">
+                                <div class="rep-header">
+                                    <span class="rep-col rep-col_name">Rep</span>
+                                    <span class="rep-col rep-col_territory">Territory</span>
+                                    <span class="rep-col rep-col_revenue">Revenue</span>
+                                    <span class="rep-col rep-col_attainment">Attainment</span>
+                                    <span class="rep-col rep-col_visits">Visits</span>
+                                    <span class="rep-col rep-col_deals">Deals</span>
+                                </div>
+                                <template for:each={repRows} for:item="rep">
+                                    <div key={rep.id} class="rep-row">
+                                        <span class="rep-col rep-col_name slds-text-body_regular"><strong>{rep.name}</strong></span>
+                                        <span class="rep-col rep-col_territory slds-text-color_weak">{rep.territory}</span>
+                                        <span class="rep-col rep-col_revenue">{rep.revenueFormatted}</span>
+                                        <span class={rep.attainmentClass}>{rep.attainmentLabel}</span>
+                                        <span class="rep-col rep-col_visits slds-text-color_weak">{rep.visits}</span>
+                                        <span class="rep-col rep-col_deals slds-text-color_weak">{rep.deals}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-tab>
+
+                    </lightning-tabset>
+                </div>
+
+                <!-- Right column: Campaign ROI + Alerts -->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+
+                    <!-- Campaign ROI -->
+                    <div class="section-heading slds-var-m-bottom_x-small">
+                        <h3 class="slds-text-title_caps">ROI by Campaign Type</h3>
+                    </div>
+                    <div class="campaign-table slds-var-m-bottom_medium">
+                        <div class="campaign-header">
+                            <span class="camp-col camp-col_type">Campaign</span>
+                            <span class="camp-col camp-col_spend">Spend</span>
+                            <span class="camp-col camp-col_pipeline">Pipeline</span>
+                            <span class="camp-col camp-col_roi">ROI</span>
+                        </div>
+                        <template for:each={campaignRows} for:item="camp">
+                            <div key={camp.id} class="campaign-row">
+                                <span class="camp-col camp-col_type slds-text-body_small">{camp.type}</span>
+                                <span class="camp-col camp-col_spend slds-text-color_weak slds-text-body_small">{camp.spendFormatted}</span>
+                                <span class="camp-col camp-col_pipeline slds-text-body_small">{camp.pipelineFormatted}</span>
+                                <span class={camp.roiClass}>{camp.roiLabel}</span>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Pipeline Alerts -->
+                    <div class="section-heading slds-var-m-bottom_x-small">
+                        <h3 class="slds-text-title_caps">Pipeline Alerts</h3>
+                    </div>
+                    <template for:each={alertItems} for:item="alert">
+                        <div key={alert.id} class={alert.rowClass}>
+                            <lightning-icon icon-name={alert.iconName} size="x-small" class="slds-var-m-right_x-small"></lightning-icon>
+                            <span class="alert-msg slds-text-body_small">{alert.message}</span>
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+
+            <p slot="footer" class="footer-text">
+                Sales Manager Dashboard — Bavaria Region · Powered by Salesforce Data 360
+            </p>
+        </lightning-card>
+    </div>
+</template>

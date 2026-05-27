@@ -1,0 +1,151 @@
+<template>
+    <lightning-card title="Recommended Campaigns" icon-name="standard:campaign">
+
+        <!-- Loading -->
+        <template lwc:if={isLoading}>
+            <div class="slds-var-p-around_medium slds-text-align_center">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template lwc:elseif={hasError}>
+            <div class="slds-var-p-around_medium">
+                <lightning-helptext content="Could not load campaign recommendations. Verify the opportunity has contact roles and campaigns are active."></lightning-helptext>
+                <span class="slds-text-body_small slds-text-color_weak slds-var-m-left_x-small">Could not load recommendations.</span>
+            </div>
+        </template>
+
+        <!-- Empty -->
+        <template lwc:elseif={isEmpty}>
+            <div class="empty-state slds-var-p-around_medium slds-text-align_center">
+                <p class="slds-text-body_small slds-text-color_weak">No active campaigns matched this opportunity.</p>
+            </div>
+        </template>
+
+        <!-- Data -->
+        <template lwc:else>
+
+            <!-- Contact Roles -->
+            <div class="section slds-var-p-horizontal_medium slds-var-p-top_small slds-var-p-bottom_x-small">
+                <p class="section-label slds-var-m-bottom_x-small">Contact Roles</p>
+                <template lwc:if={hasContacts}>
+                    <div class="contact-row">
+                        <template for:each={contacts} for:item="contact">
+                            <div key={contact.id} class="contact-chip">
+                                <div class="contact-avatar">{contact.initials}</div>
+                                <div class="contact-info">
+                                    <span class="contact-name">{contact.name}</span>
+                                    <span class="contact-role">{contact.role}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-body_small slds-text-color_weak">No contact roles on this opportunity.</p>
+                </template>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Campaign recommendations -->
+            <div class="section slds-var-p-horizontal_medium slds-var-p-top_small slds-var-p-bottom_medium">
+                <p class="section-label slds-var-m-bottom_small">AI-Matched Campaigns</p>
+                <template for:each={campaignRows} for:item="camp">
+                    <div key={camp.id} class="campaign-row">
+                        <div class="camp-left">
+                            <div class="camp-icon-wrap">
+                                <lightning-icon icon-name={camp.icon} size="small"></lightning-icon>
+                            </div>
+                            <div class="camp-details">
+                                <p class="camp-name">{camp.name}</p>
+                                <p class="camp-meta">
+                                    <span class={camp.badgeClass}>{camp.type}</span>
+                                    <span class="camp-date">{camp.startDate}</span>
+                                </p>
+                                <p class="camp-reason">{camp.matchReason}</p>
+                            </div>
+                        </div>
+                        <div class="camp-right">
+                            <div class={camp.scoreClass}>{camp.matchScore}</div>
+                            <lightning-button
+                                label={camp.buttonLabel}
+                                variant="neutral"
+                                disabled={camp.buttonDisabled}
+                                data-campaign-id={camp.id}
+                                onclick={handleAddClick}
+                                size="small"
+                            ></lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </template>
+
+    </lightning-card>
+
+    <!-- Contact Picker Modal -->
+    <template lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <p class="slds-var-m-bottom_small slds-text-body_regular">
+                        Select a contact from this account to add to <strong>{modalCampaignName}</strong>:
+                    </p>
+
+                    <!-- Search input -->
+                    <div class="slds-var-m-bottom_small">
+                        <lightning-input
+                            type="search"
+                            label="Search contacts"
+                            placeholder="Type a name to filter…"
+                            value={contactSearch}
+                            onchange={handleSearchChange}
+                            variant="label-hidden"
+                        ></lightning-input>
+                    </div>
+
+                    <!-- Contact list -->
+                    <div class="contact-picker-list">
+                        <template for:each={filteredContacts} for:item="contact">
+                            <div
+                                key={contact.id}
+                                class={contact.rowClass}
+                                data-contact-id={contact.id}
+                                onclick={handleContactSelect}
+                            >
+                                <div class="picker-avatar">{contact.initials}</div>
+                                <div class="picker-info">
+                                    <span class="contact-select-name">{contact.name}</span>
+                                    <span class="contact-select-role slds-text-color_weak slds-text-body_small">{contact.role}</span>
+                                </div>
+                                <template lwc:if={contact.isOcr}>
+                                    <span class="ocr-badge">Opp. Contact</span>
+                                </template>
+                            </div>
+                        </template>
+                        <template lwc:if={noContactsFound}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-var-p-vertical_x-small">No contacts match your search.</p>
+                        </template>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleModalCancel}></lightning-button>
+                    <lightning-button
+                        label="Add to Campaign"
+                        variant="neutral"
+                        disabled={confirmDisabled}
+                        onclick={handleModalConfirm}
+                        class="slds-var-m-left_x-small"
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

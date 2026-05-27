@@ -1,0 +1,15 @@
+{
+  "required" : [ "Input:userInstructions" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:userInstructions" : {
+      "title" : "User Instructions",
+      "description" : "The user instructions for how to prioritize records and what criteria to use.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

@@ -1,0 +1,106 @@
+:host {
+    display: block;
+}
+
+.kpi-strip {
+    display: flex;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 0.75rem;
+}
+
+.kpi-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem 0.25rem;
+    border-right: 1px solid #e5e5e5;
+    text-align: center;
+    gap: 0.25rem;
+}
+
+.kpi-tile:last-child {
+    border-right: none;
+}
+
+.kpi-tile_alert {
+    background: #fff8e1;
+}
+
+.kpi-value_alert {
+    color: #c23934;
+}
+
+/* Visit rows */
+.visit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.visit-row:last-child {
+    border-bottom: none;
+}
+
+.visit-time {
+    min-width: 2.75rem;
+    font-weight: 700;
+    padding-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+/* Task rows */
+.task-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.task-row:last-child {
+    border-bottom: none;
+}
+
+.priority-bar {
+    width: 4px;
+    height: 2.25rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.priority-bar_high {
+    background: #c23934;
+}
+
+.priority-bar_normal {
+    background: #1b96ff;
+}
+
+/* Account rows */
+.account-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.account-row:last-child {
+    border-bottom: none;
+}
+
+.reset-tag {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin-top: 0.2rem;
+    display: inline-block;
+    letter-spacing: 0.01em;
+}
+.reset-tag_above { background: #eaf5ea; color: #15873a; border: 1px solid #c3e6c3; }
+.reset-tag_on    { background: #f3f2f2; color: #514f4d; border: 1px solid #e0e0e0; }
+.reset-tag_below { background: #fdf3e8; color: #b05e00; border: 1px solid #f5d9b3; }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Antech Sales Alert</customNotifTypeName>
+    <masterLabel>Antech Sales Alert</masterLabel>
+    <description>Re-engagement and sales alerts for Antech field reps</description>
+    <desktop>true</desktop>
+    <mobile>true</mobile>
+</CustomNotificationType>

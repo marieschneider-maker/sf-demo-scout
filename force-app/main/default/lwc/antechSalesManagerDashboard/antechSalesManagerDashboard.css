@@ -1,0 +1,167 @@
+
+/* KPI Strip */
+.kpi-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid #e0e5ee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.kpi-tile {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.75rem 1rem;
+    border-right: 1px solid #e0e5ee;
+    text-align: center;
+}
+
+.kpi-tile:last-child {
+    border-right: none;
+}
+
+.kpi-tile_alert {
+    background: #f3f2f2;
+}
+
+.kpi-tile_warn {
+    background: #f3f2f2;
+}
+
+.kpi-value_alert {
+    color: #c23934;
+}
+
+.kpi-value_warn {
+    color: #a07000;
+}
+
+/* Segment Table */
+.segment-table,
+.rep-table,
+.campaign-table {
+    font-size: 0.8125rem;
+}
+
+.segment-header,
+.rep-header,
+.campaign-header {
+    display: flex;
+    padding: 0.4rem 0.5rem;
+    background: #f3f3f3;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: #3e3e3c;
+    border-bottom: 1px solid #e0e5ee;
+}
+
+.segment-row,
+.rep-row,
+.campaign-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.segment-row:last-child,
+.rep-row:last-child,
+.campaign-row:last-child {
+    border-bottom: none;
+}
+
+/* Segment columns */
+.seg-col { flex: 1; padding: 0 0.25rem; }
+.seg-col_name { flex: 2; display: flex; align-items: center; gap: 0.4rem; }
+.seg-col_accounts { flex: 0.6; text-align: center; }
+.seg-col_revenue { flex: 2; }
+.seg-col_growth { flex: 0.7; text-align: center; }
+.seg-col_attainment { flex: 2; }
+.seg-col_whitespace { flex: 0.8; text-align: center; }
+
+.seg-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.attainment {
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.attainment_above { color: #2e844a; }
+.attainment_below { color: #c23934; }
+
+/* Rep columns */
+.rep-col { flex: 1; padding: 0 0.25rem; }
+.rep-col_name { flex: 2; }
+.rep-col_territory { flex: 1.2; }
+.rep-col_revenue { flex: 1.2; }
+.rep-col_attainment { flex: 1; text-align: center; }
+.rep-col_visits { flex: 0.6; text-align: center; }
+.rep-col_deals { flex: 0.6; text-align: center; }
+
+.rep-attainment {
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex: 1;
+    text-align: center;
+}
+
+.rep-attainment_above { color: #2e844a; }
+.rep-attainment_below { color: #c23934; }
+
+/* Campaign columns */
+.camp-col { flex: 1; padding: 0 0.25rem; }
+.camp-col_type { flex: 2.5; }
+.camp-col_spend { flex: 0.8; }
+.camp-col_pipeline { flex: 1; }
+.camp-col_roi { flex: 0.8; text-align: center; }
+
+.roi-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    flex: 0.8;
+    text-align: center;
+}
+
+.roi-badge_high { background: #d4edda; color: #155724; }
+.roi-badge_mid  { background: #fff3cd; color: #856404; }
+.roi-badge_low  { background: #f8d7da; color: #721c24; }
+
+/* Section headings */
+.section-heading h3 {
+    font-size: 0.75rem;
+    color: #706e6b;
+    letter-spacing: 0.05em;
+}
+
+/* Alert rows */
+.alert-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.5rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+    gap: 0.4rem;
+}
+
+.alert-row_alert  { background: #fff1f0; border-left: 3px solid #c23934; }
+.alert-row_warning { background: #fffae6; border-left: 3px solid #a07000; }
+.alert-row_info   { background: #e8f4fd; border-left: 3px solid #0070d2; }
+
+.alert-msg { flex: 1; line-height: 1.4; }
+
+/* Footer */
+.footer-text {
+    font-size: 0.75rem;
+    color: #706e6b;
+    text-align: right;
+}

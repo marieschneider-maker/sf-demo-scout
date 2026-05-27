@@ -1,0 +1,39 @@
+<template>
+    <template lwc:if={hasData}>
+        <div class="reset-header">
+            <span class="reset-title">Contract — Volume Consumption</span>
+            <span class="reset-subtitle">Actual vs. Target · Jan–Dec {resetData.year}</span>
+        </div>
+        <div class="ratio-row">
+            <div class="ratio-block">
+                <span class="ratio-num">{annualisedLabel}</span>
+                <span class="ratio-desc">{annualisedDesc}</span>
+            </div>
+            <div class="ratio-block">
+                <span class="ratio-num">{ratioLabel}</span>
+                <span class="ratio-desc">Consumption / Target</span>
+            </div>
+            <div class="ratio-block">
+                <span class="ratio-num">{istFormatted}</span>
+                <span class="ratio-desc">Samples YTD</span>
+            </div>
+            <div class="ratio-block">
+                <span class="ratio-num">{sollFormatted}</span>
+                <span class="ratio-desc">Annual Target</span>
+            </div>
+        </div>
+        <div class="chart-outer">
+            <canvas class="reset-canvas"
+                onmousemove={handleMouseMove}
+                onmouseleave={handleMouseLeave}>
+            </canvas>
+            <div class="chart-tooltip" lwc:ref="tooltip"></div>
+        </div>
+        <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot legend-dot_bar_good"></span>Above target</span>
+            <span class="legend-item"><span class="legend-dot legend-dot_bar_warn"></span>Below target</span>
+            <span class="legend-item"><span class="legend-line legend-line_soll"></span>Monthly target</span>
+            <span class="legend-item"><span class="legend-line legend-line_trend"></span>Projected trend</span>
+        </div>
+    </template>
+</template>

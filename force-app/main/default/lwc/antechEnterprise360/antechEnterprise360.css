@@ -1,0 +1,719 @@
+:host {
+    display: block;
+    font-family: var(--lwc-fontFamily);
+}
+
+/* Score / Progress Section */
+.score-section {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.score-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.score-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0176d3;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 0.625rem;
+    color: #706e6b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Badges */
+.badge-row {
+    display: flex;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+}
+
+/* KPI Metrics Row */
+.metrics-row {
+    display: flex;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    margin: 0 -1rem;
+}
+
+.metric-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid #e5e5e5;
+}
+
+.metric-tile:last-child {
+    border-right: none;
+}
+
+.metric-tile_alert {
+    background: #fef0ef;
+}
+
+.metric-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #080707;
+}
+
+.metric-value_alert {
+    color: #ea001e;
+}
+
+.metric-unit {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #706e6b;
+}
+
+.metric-delta {
+    font-size: 0.625rem;
+    font-weight: 600;
+}
+
+.metric-delta_positive {
+    color: #2e844a;
+}
+
+.metric-delta_negative {
+    color: #ea001e;
+}
+
+.metric-label {
+    font-size: 0.6875rem;
+    color: #706e6b;
+    margin-top: 0.125rem;
+}
+
+/* Rollout Waves */
+.waves-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.wave-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 0.625rem 0.75rem;
+}
+
+.wave-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #080707;
+}
+
+.wave-status {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.wave-status_complete {
+    background: #e0f2f1;
+    color: #2e844a;
+}
+
+.wave-status_in-progress {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.wave-meta {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-bottom: 0.375rem;
+}
+
+/* Location Performance Table */
+.location-table {
+    font-size: 0.8125rem;
+}
+
+.location-header {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background: #f3f3f3;
+    border-radius: 0.25rem 0.25rem 0 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #706e6b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+
+.location-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.location-row_maverick {
+    background: #fef0ef;
+    border-left: 3px solid #ea001e;
+}
+
+.location-row_delayed {
+    background: #fff8e1;
+    border-left: 3px solid #e65100;
+}
+
+.loc-col {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.loc-col_rank {
+    width: 2rem;
+    font-weight: 600;
+    color: #706e6b;
+}
+
+.loc-col_name {
+    flex: 1;
+    font-weight: 500;
+    color: #080707;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.loc-col_spend {
+    width: 5rem;
+    justify-content: flex-end;
+    font-weight: 600;
+    color: #080707;
+}
+
+.loc-col_status {
+    width: 4.5rem;
+    justify-content: center;
+}
+
+.loc-col_compliant {
+    width: 4.5rem;
+    justify-content: center;
+}
+
+.loc-alert {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: #ea001e;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.loc-status {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.0625rem 0.375rem;
+    border-radius: 10px;
+    width: 4.5rem;
+    text-align: center;
+    display: inline-block;
+}
+
+.loc-status_live {
+    background: #e0f2f1;
+    color: #2e844a;
+}
+
+.loc-status_delayed {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.compliance-yes {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #2e844a;
+    width: 4.5rem;
+    text-align: center;
+    display: inline-block;
+}
+
+.compliance-no {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #ea001e;
+    width: 4.5rem;
+    text-align: center;
+    display: inline-block;
+}
+
+/* Contracts */
+.contract-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.contract-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #080707;
+}
+
+.contract-meta {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-bottom: 0.5rem;
+}
+
+/* Strategic Journey Timeline */
+.timeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 1.5rem;
+    list-style: none;
+    margin: 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    bottom: 1rem;
+    width: 2px;
+    background: #e5e5e5;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 1.25rem;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -1.5rem;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-dot_alert { background: #ea001e; }
+.timeline-dot_rollout { background: #2e844a; }
+.timeline-dot_procurement { background: #e65100; }
+.timeline-dot_executive { background: #032d60; }
+.timeline-dot_contract { background: #7b61ff; }
+
+.timeline-content {
+    padding-left: 0.25rem;
+}
+
+.timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #080707;
+    min-width: 3rem;
+}
+
+.source-badge {
+    font-size: 0.625rem;
+    font-weight: 600;
+    padding: 0.0625rem 0.375rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.source-badge_alert { background: #fde8e8; color: #ea001e; }
+.source-badge_rollout { background: #e0f2f1; color: #2e844a; }
+.source-badge_procurement { background: #fff3e0; color: #e65100; }
+.source-badge_executive { background: #e3ecf7; color: #032d60; }
+.source-badge_contract { background: #ede7f6; color: #7b61ff; }
+
+.timeline-description {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #080707;
+    margin: 0;
+}
+
+.timeline-detail {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin: 0.125rem 0 0;
+}
+
+/* Data 360 Badge */
+.data-cloud-badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #032d60, #0176d3);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Footer */
+.footer-text {
+    text-align: center;
+    width: 100%;
+    font-size: 0.6875rem;
+    color: #706e6b;
+}
+
+/* Header actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    flex-shrink: 0;
+}
+
+/* Portfolio / Brand Mix */
+.brand-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.brand-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 0.625rem 0.75rem;
+}
+
+.brand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.brand-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.brand-icon {
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #080707;
+}
+
+.brand-pct {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #080707;
+}
+
+.brand-units {
+    font-size: 0.6875rem;
+    color: #706e6b;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Child Account / Member table */
+.member-row {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.member-row_flagged {
+    background: transparent;
+}
+
+.loc-col_name-wide {
+    flex: 1;
+    min-width: 10rem;
+    font-weight: 500;
+    color: #080707;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.loc-col_units {
+    width: 5rem;
+    justify-content: flex-end;
+    font-weight: 600;
+    color: #080707;
+}
+
+.loc-col_revenue {
+    width: 9rem;
+    justify-content: flex-end;
+    font-weight: 600;
+    color: #080707;
+}
+
+.loc-col_target {
+    width: 7rem;
+    justify-content: flex-end;
+    font-weight: 600;
+    color: #080707;
+}
+
+.loc-col_returns {
+    width: 7rem;
+    justify-content: flex-end;
+    font-weight: 600;
+    color: #080707;
+}
+
+.loc-col_actions {
+    width: 4.5rem;
+    justify-content: center;
+}
+
+/* Metric sub-label */
+.metric-sub {
+    font-size: 0.625rem;
+    color: #706e6b;
+}
+
+.metric-tile_clickable {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.metric-tile_clickable:hover {
+    background: #f3f3f3;
+}
+
+/* Progress label inline */
+.progress-label {
+    font-size: 0.6875rem;
+    color: #706e6b;
+    margin-left: 0.5rem;
+    white-space: nowrap;
+}
+
+/* Upsell modal */
+.upsell-modal {
+    width: 48rem;
+    max-width: 90vw;
+}
+
+.upsell-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.upsell-line__name {
+    flex: 1;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.upsell-line__qty {
+    width: 4rem;
+}
+
+.upsell-line__price {
+    width: 7rem;
+}
+
+.upsell-line__total {
+    width: 6rem;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.upsell-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-top: 2px solid #080707;
+}
+
+.upsell-total__label {
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.upsell-total__value {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #080707;
+}
+
+/* Expandable details */
+.expand-detail {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 0.5rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid #e5e5e5;
+    line-height: 1.5;
+}
+
+.expand-toggle {
+    margin-top: 0.375rem;
+    cursor: pointer;
+}
+
+.expand-link {
+    font-size: 0.6875rem;
+    color: #0176d3;
+    cursor: pointer;
+}
+
+.expand-link:hover {
+    text-decoration: underline;
+}
+
+/* Asset list in portfolio */
+.asset-list {
+    margin-top: 0.5rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid #e5e5e5;
+    font-size: 0.75rem;
+}
+
+.asset-list-header {
+    display: flex;
+    padding: 0.25rem 0;
+    font-weight: 700;
+    color: #706e6b;
+    text-transform: uppercase;
+    font-size: 0.625rem;
+    letter-spacing: 0.03em;
+}
+
+.asset-row {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.asset-col_loc {
+    flex: 1;
+    font-weight: 500;
+    color: #080707;
+}
+
+.asset-col_count {
+    width: 3.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.asset-col_serial {
+    flex: 1.5;
+    color: #706e6b;
+    font-size: 0.6875rem;
+}
+
+.asset-col_serial a {
+    color: #0176d3;
+    text-decoration: none;
+}
+
+.asset-col_serial a:hover {
+    text-decoration: underline;
+}
+
+/* Agreement links */
+.agreement-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #080707;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.agreement-link:hover {
+    color: #7b61ff;
+    text-decoration: underline;
+}
+
+/* Related lists stacked */
+.related-lists .slds-card {
+    margin-bottom: 0.75rem;
+}
+
+/* Chevron toggle */
+.chevron-icon {
+    margin-right: 0.25rem;
+    flex-shrink: 0;
+}
+
+/* Detail fields (header) */
+.detail-fields {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+}
+
+.detail-field {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+}
+
+.detail-field__label {
+    color: #706e6b;
+    font-weight: 400;
+}
+
+.detail-field__value {
+    color: #080707;
+    font-weight: 600;
+}

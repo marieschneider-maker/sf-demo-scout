@@ -1,0 +1,245 @@
+<template>
+    <div class="card-wrapper">
+        <lightning-card title={loc.locationName} icon-name="standard:location">
+            <!-- Actions slot: action buttons -->
+            <div slot="actions" class="header-actions">
+                <template for:each={loc.actions} for:item="action">
+                    <lightning-button
+                        key={action.id}
+                        label={action.label}
+                        variant={action.variant}
+                        icon-name={action.icon}
+                        data-action-id={action.id}
+                        onclick={handleActionClick}
+                        class="action-btn"
+                    ></lightning-button>
+                </template>
+            </div>
+
+            <!-- Subtitle & Badges -->
+            <div class="slds-var-m-bottom_small">
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_xx-small">
+                    {loc.contactName} &middot; {loc.contactTitle} &middot; {loc.location} &middot; {loc.practiceSize}
+                </p>
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_xx-small">
+                    Parent: {loc.parentGroup}
+                </p>
+                <div class="badge-row">
+                    <lightning-badge label={loc.customerSegment}></lightning-badge>
+                    <template lwc:if={loc.kpis.openCases}>
+                        <lightning-badge label={openCasesLabel} class="badge-alert"></lightning-badge>
+                    </template>
+                </div>
+            </div>
+
+            <!-- KPI Metrics Row -->
+            <div class="metrics-row">
+                <div class="metric-tile">
+                    <span class="metric-value">
+                        <lightning-formatted-number
+                            value={loc.kpis.annualSpend}
+                            format-style="currency"
+                            currency-code="EUR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </span>
+                    <span class={spendVsAvgClass}>{spendVsAvgLabel}</span>
+                    <span class="metric-label">Annual Spend</span>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-value">{loc.kpis.equipmentAge}<span class="metric-unit"> yrs</span></span>
+                    <span class="metric-label">Avg Equipment Age</span>
+                </div>
+                <div class={trainingBadgeClass}>
+                    <span class="metric-value">{loc.kpis.trainingProgress}<span class="metric-unit">%</span></span>
+                    <span class="metric-label">Training Progress</span>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-value">{loc.kpis.lastVisitDaysAgo}<span class="metric-unit"> days</span></span>
+                    <span class="metric-label">Since Last Visit</span>
+                </div>
+                <div class={openCasesClass}>
+                    <span class="metric-value">{loc.kpis.openCases}</span>
+                    <span class="metric-label">Open Cases</span>
+                </div>
+            </div>
+
+            <div class="slds-var-m-top_medium slds-var-m-bottom_medium">
+                <c-antech-reset-contract-chart reset-data={loc.resetContract}></c-antech-reset-contract-chart>
+            </div>
+
+
+            <!-- Related Lists -->
+            <template lwc:if={hasLocationData}>
+                <div class="related-lists slds-var-m-top_medium">
+
+                    <!-- Assets -->
+                    <article class="slds-card slds-var-m-bottom_small">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:asset_object" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title slds-text-heading_small">Assets ({assetCount})</h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <template lwc:if={assetCount}>
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={assetRows}
+                                    columns={assetColumns}
+                                    hide-checkbox-column
+                                ></lightning-datatable>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-var-p-around_medium slds-text-color_weak slds-text-body_small">No assets at this location.</p>
+                            </template>
+                        </div>
+                    </article>
+
+                    <!-- Orders -->
+                    <article class="slds-card slds-var-m-bottom_small">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:orders" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title slds-text-heading_small">Orders ({orderCount})</h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <template lwc:if={orderCount}>
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={orderRows}
+                                    columns={orderColumns}
+                                    hide-checkbox-column
+                                ></lightning-datatable>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-var-p-around_medium slds-text-color_weak slds-text-body_small">No orders at this location.</p>
+                            </template>
+                        </div>
+                    </article>
+
+                    <!-- Opportunities -->
+                    <article class="slds-card slds-var-m-bottom_small">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:opportunity" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title slds-text-heading_small">Opportunities ({opportunityCount})</h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <template lwc:if={opportunityCount}>
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={opportunityRows}
+                                    columns={opportunityColumns}
+                                    hide-checkbox-column
+                                ></lightning-datatable>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-var-p-around_medium slds-text-color_weak slds-text-body_small">No opportunities at this location.</p>
+                            </template>
+                        </div>
+                    </article>
+
+                    <!-- Returns -->
+                    <article class="slds-card slds-var-m-bottom_small">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:return_order" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title slds-text-heading_small">Returns ({returnCaseCount})</h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <template lwc:if={returnCaseCount}>
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={returnCaseRows}
+                                    columns={returnCaseColumns}
+                                    hide-checkbox-column
+                                ></lightning-datatable>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-var-p-around_medium slds-text-color_weak slds-text-body_small">No returns at this location.</p>
+                            </template>
+                        </div>
+                    </article>
+
+                    <!-- Service Cases -->
+                    <article class="slds-card slds-var-m-bottom_small">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="standard:case" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title slds-text-heading_small">Service Cases ({serviceCaseCount})</h2>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body">
+                            <template lwc:if={serviceCaseCount}>
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={serviceCaseRows}
+                                    columns={serviceCaseColumns}
+                                    hide-checkbox-column
+                                ></lightning-datatable>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-var-p-around_medium slds-text-color_weak slds-text-body_small">No service cases at this location.</p>
+                            </template>
+                        </div>
+                    </article>
+
+                </div>
+            </template>
+
+            <!-- Footer -->
+            <p slot="footer" class="footer-text">
+                Location 360 — Operational intelligence powered by Salesforce Data 360
+            </p>
+        </lightning-card>
+    </div>
+
+    <!-- Action Modal -->
+    <template lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        onclick={handleModalCancel}
+                    ></lightning-button-icon>
+                    <h2 class="slds-modal__title slds-hyphenate">{modalTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <p class="modal-body-text">{modalBody}</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleModalCancel}></lightning-button>
+                    <lightning-button label={modalConfirmLabel} variant="neutral" onclick={handleModalConfirm}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

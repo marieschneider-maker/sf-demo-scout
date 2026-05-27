@@ -1,0 +1,323 @@
+<template>
+    <div class="card-wrapper">
+        <lightning-card title={account.practiceName} icon-name="standard:account">
+
+            <!-- Actions slot: Engagement Score + action buttons -->
+            <div slot="actions" class="header-actions">
+                <div class="score-section">
+                    <lightning-progress-ring
+                        value={account.engagementScore}
+                        variant="active-step"
+                        size="large"
+                        aria-label="Engagement score"
+                    ></lightning-progress-ring>
+                    <div class="score-info">
+                        <span class="score-number">{account.engagementScore}</span>
+                        <span class="score-label">Engagement Score</span>
+                    </div>
+                </div>
+                <template for:each={account.actions} for:item="action">
+                    <lightning-button
+                        key={action.id}
+                        label={action.label}
+                        variant={action.variant}
+                        icon-name={action.icon}
+                        data-action-id={action.id}
+                        onclick={handleActionClick}
+                        class="action-btn"
+                    ></lightning-button>
+                </template>
+            </div>
+
+            <!-- Subtitle & Badges -->
+            <div class="slds-var-m-bottom_small">
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_xx-small">
+                    {account.contactName} &middot; {account.specialization}
+                    &middot; {account.location} &middot; {account.practiceSize}
+                </p>
+                <div class="badge-row">
+                    <lightning-badge label={account.segment}></lightning-badge>
+                    <lightning-badge label={account.preferredChannel}></lightning-badge>
+                    <template lwc:if={account.hasMarketingConsent}>
+                        <lightning-badge label="Consent" icon-name="utility:check"></lightning-badge>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Reactivation Signal Banner -->
+            <template lwc:if={hasReactivationSignal}>
+                <div class="signal-banner">
+                    <lightning-icon icon-name="utility:priority" size="x-small" class="signal-icon"></lightning-icon>
+                    <span class="signal-text">{account.reactivationSignal}</span>
+                </div>
+            </template>
+
+            <!-- Metrics Row -->
+            <div class="metrics-row">
+                <div class="metric-tile">
+                    <span class="metric-value">
+                        <lightning-formatted-number
+                            value={account.lifetimeValue}
+                            format-style="currency"
+                            currency-code="EUR"
+                            maximum-fraction-digits="0"
+                        ></lightning-formatted-number>
+                    </span>
+                    <span class="metric-label">Lifetime Value</span>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-value">{account.customerSince}</span>
+                    <span class="metric-label">Customer Since</span>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-value">
+                        {contractRenewalDays}<span class="metric-unit"> d</span>
+                    </span>
+                    <span class="metric-label">Next Renewal</span>
+                </div>
+            </div>
+
+            <!-- Body: Two Columns — tabs wider, timeline narrower -->
+            <div class="slds-grid slds-wrap slds-gutters slds-var-m-top_medium">
+
+                <!-- Left Column: Tabbed Sections (wider) -->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+                    <lightning-tabset variant="scoped">
+
+                        <!-- Portfolio Tab -->
+                        <lightning-tab label="Portfolio" icon-name="utility:layers">
+                            <div class="category-grid">
+                                <template for:each={categoryItems} for:item="cat">
+                                    <div key={cat.id} class={cat.cardClass}>
+                                        <span class="category-name">{cat.name}</span>
+                                        <div class="category-right">
+                                            <template lwc:if={cat.owned}>
+                                                <span class="category-status category-status_active">Active</span>
+                                            </template>
+                                            <template lwc:else>
+                                                <span class="category-status category-status_opportunity">Opportunity</span>
+                                            </template>
+                                            <template lwc:if={cat.note}>
+                                                <span class="category-note">{cat.note}</span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="slds-var-m-top_small">
+                                <template for:each={account.products} for:item="product">
+                                    <div key={product.id} class="product-item">
+                                        <span class="product-name">{product.name}</span>
+                                        <span class="product-meta">{product.serial} &middot; Since {product.purchaseDate}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-tab>
+
+                        <!-- Contracts Tab -->
+                        <lightning-tab label="Contracts" icon-name="utility:contract">
+                            <template for:each={account.contracts} for:item="contract">
+                                <div key={contract.id} class="contract-card">
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_xx-small">
+                                        <span class="contract-name slds-grow">{contract.name}</span>
+                                        <lightning-badge label={contract.status}></lightning-badge>
+                                    </div>
+                                    <p class="contract-meta">
+                                        Renews {contract.renewalDate} &middot; &euro;{contract.annualValue}/yr
+                                    </p>
+                                    <lightning-progress-bar value={contract.progressPercent} size="small"></lightning-progress-bar>
+                                    <p class="contract-renewal">{contract.daysToRenewal} days until renewal</p>
+                                </div>
+                            </template>
+                            <div class="slds-var-m-top_medium">
+                                <c-antech-reset-contract-chart reset-data={account.resetContract}></c-antech-reset-contract-chart>
+                            </div>
+                        </lightning-tab>
+
+                        <!-- Academy Tab -->
+                        <lightning-tab label="Academy" icon-name="utility:education">
+                            <div class="academy-stats">
+                                <div class="academy-stat">
+                                    <span class="academy-value">{account.academy.totalCredits}</span>
+                                    <span class="academy-label">Credits</span>
+                                </div>
+                                <div class="academy-stat">
+                                    <span class="academy-value">{account.academy.seminarsAttended}</span>
+                                    <span class="academy-label">Seminars</span>
+                                </div>
+                                <div class="academy-stat">
+                                    <span class="academy-value">{account.academy.certificationsEarned}</span>
+                                    <span class="academy-label">Certs</span>
+                                </div>
+                            </div>
+                            <div class="slds-var-m-top_small">
+                                <template for:each={account.academy.recentSeminars} for:item="seminar">
+                                    <div key={seminar.id} class="seminar-item">
+                                        <span class="seminar-name">{seminar.name}</span>
+                                        <span class="seminar-meta">{seminar.date} &middot; {seminar.credits} credits</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-tab>
+
+                    </lightning-tabset>
+                </div>
+
+                <!-- Right Column: Unified Timeline (narrower) -->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+                    <div class="timeline-heading slds-var-m-bottom_small">
+                        <h3 class="slds-text-title_caps">Activity Timeline</h3>
+                        <span class="data-cloud-badge">Data 360</span>
+                    </div>
+                    <ul class="timeline" role="list" aria-label="Customer activity timeline">
+                        <template for:each={timelineItems} for:item="item">
+                            <li key={item.id} class="timeline-item" role="listitem">
+                                <span class={item.dotClass} aria-hidden="true"></span>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">{item.date}</span>
+                                    <div class="timeline-description-row" data-id={item.id} onclick={handleToggleExpand}>
+                                        <p class="timeline-description">{item.description}</p>
+                                        <lightning-icon
+                                            icon-name={item.expandIcon}
+                                            size="xx-small"
+                                            class="expand-icon"
+                                        ></lightning-icon>
+                                    </div>
+                                    <template lwc:if={item.expanded}>
+                                        <p class="timeline-detail">{item.detail}</p>
+                                    </template>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <p slot="footer" class="footer-text">Unified view powered by Salesforce Data 360</p>
+        </lightning-card>
+    </div>
+
+    <!-- Schedule / generic action modal -->
+    <template lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" variant="bare-inverse" class="slds-modal__close" onclick={handleModalCancel}></lightning-button-icon>
+                    <h2 class="slds-modal__title slds-hyphenate">{modalTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <p class="modal-body-text">{modalBody}</p>
+                    <template lwc:if={isScheduleAction}>
+                        <div class="slds-grid slds-gutters slds-var-m-top_small">
+                            <div class="slds-col">
+                                <lightning-input type="date" label="Visit date" value={scheduleDate} onchange={handleScheduleDateChange}></lightning-input>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-input type="time" label="Visit time" value={scheduleTime} onchange={handleScheduleTimeChange}></lightning-input>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleModalCancel}></lightning-button>
+                    <lightning-button label={modalConfirmLabel} variant="brand" onclick={handleModalConfirm}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Upsell Opportunity modal -->
+    <template lwc:if={showUpsellModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container upsell-modal">
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" variant="bare-inverse" class="slds-modal__close" onclick={handleUpsellCancel}></lightning-button-icon>
+                    <h2 class="slds-modal__title">Create Upsell Opportunity — Andreas Mertel</h2>
+                </header>
+
+                <div class="slds-modal__content slds-var-p-around_medium">
+
+                    <!-- Opp header fields -->
+                    <div class="slds-grid slds-gutters slds-wrap slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                            <lightning-input label="Opportunity Name" value={oppName} onchange={handleOppNameChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-3">
+                            <lightning-combobox label="Stage" value={oppStage} options={stageOptions} onchange={handleStageChange}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-large-size_1-of-3 slds-var-m-top_x-small">
+                            <lightning-input type="date" label="Close Date" value={oppClose} onchange={handleCloseDateChange}></lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Product line items -->
+                    <h3 class="slds-text-title_caps slds-var-m-bottom_x-small">Products</h3>
+                    <template for:each={lineItems} for:item="line">
+                        <div key={line.key} class="upsell-line">
+                            <span class="upsell-line__name">{line.name}</span>
+                            <lightning-input
+                                type="number"
+                                label="Qty"
+                                value={line.qty}
+                                min="1"
+                                class="upsell-line__qty"
+                                data-key={line.key}
+                                onchange={handleQtyChange}>
+                            </lightning-input>
+                            <lightning-input
+                                type="number"
+                                label="Unit Price (€)"
+                                value={line.unitPrice}
+                                min="0"
+                                class="upsell-line__price"
+                                data-key={line.key}
+                                onchange={handlePriceChange}>
+                            </lightning-input>
+                            <span class="upsell-line__total">€{line.lineTotal}</span>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                variant="bare"
+                                size="small"
+                                alternative-text="Remove"
+                                data-key={line.key}
+                                onclick={handleRemoveLine}>
+                            </lightning-button-icon>
+                        </div>
+                    </template>
+
+                    <!-- Add product picker -->
+                    <template lwc:if={canAddProduct}>
+                        <lightning-combobox
+                            label="Add product"
+                            placeholder="— select product —"
+                            options={productOptions}
+                            value=""
+                            onchange={handleAddProduct}
+                            class="slds-var-m-top_x-small">
+                        </lightning-combobox>
+                    </template>
+
+                    <!-- Total -->
+                    <div class="upsell-total slds-var-m-top_small">
+                        <span class="upsell-total__label">Total</span>
+                        <span class="upsell-total__value">{upsellTotalLabel}</span>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleUpsellCancel}></lightning-button>
+                    <lightning-button
+                        label="Create Opportunity"
+                        variant="brand"
+                        disabled={upsellSaving}
+                        onclick={handleUpsellConfirm}
+                        class="slds-var-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

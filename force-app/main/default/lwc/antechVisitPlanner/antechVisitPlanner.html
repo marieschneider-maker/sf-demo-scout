@@ -1,0 +1,231 @@
+<template>
+    <lightning-card title="Visit Planner" icon-name="standard:account_score">
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+            <lightning-combobox
+                data-filter="priority"
+                label="Priority"
+                variant="label-hidden"
+                placeholder="All Priorities"
+                value={priorityFilter}
+                options={priorityOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+            <lightning-combobox
+                data-filter="segment"
+                label="Segment"
+                variant="label-hidden"
+                placeholder="All Segments"
+                value={segmentFilter}
+                options={segmentOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+            <lightning-combobox
+                data-filter="product"
+                label="Product"
+                variant="label-hidden"
+                placeholder="All Products"
+                value={productFilter}
+                options={productOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+            <lightning-combobox
+                data-filter="minSpend"
+                label="Min Spend"
+                variant="label-hidden"
+                placeholder="All Spend"
+                value={minSpendFilter}
+                options={minSpendOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+            <lightning-combobox
+                data-filter="reset"
+                label="Reset Contract"
+                variant="label-hidden"
+                placeholder="Reset Contract"
+                value={resetFilter}
+                options={resetOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+        </div>
+
+        <!-- Visit count -->
+        <div class="visit-count">{visitCount} accounts to visit</div>
+
+        <!-- Loading spinner -->
+        <template lwc:if={isLoading}>
+            <div class="slds-var-p-around_medium slds-text-align_center">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Empty state -->
+        <template lwc:elseif={isEmpty}>
+            <div class="empty-state">
+                <p class="slds-text-color_weak slds-text-body_small">No accounts match your filters.</p>
+            </div>
+        </template>
+
+        <!-- Visit card list -->
+        <template lwc:else>
+            <template for:each={visitRows} for:item="visit">
+                <div key={visit.id} class="visit-card">
+
+                    <!-- Priority dot -->
+                    <div class={visit.priorityDotClass}></div>
+
+                    <!-- Main content -->
+                    <div class="visit-main">
+                        <a class="visit-name slds-text-link" data-id={visit.id} onclick={handleAccountClick} href="javascript:void(0)">{visit.name}</a>
+                        <div class="visit-address">{visit.city} &middot; {visit.street}</div>
+
+                        <!-- Spend + renewal date -->
+                        <div class="visit-meta">
+                            <span class="spend-label">{visit.spendLabel}</span>
+                            <template lwc:if={visit.renewalLabel}>
+                                <span class={visit.urgencyClass}>{visit.renewalLabel}</span>
+                            </template>
+                        </div>
+
+                        <!-- Max 2 signals: consumption badge + volume tag -->
+                        <div class="pill-row">
+                            <template lwc:if={visit.renewalStatus}>
+                                <span class={visit.renewalBadgeClass}>{visit.renewalStatus}</span>
+                            </template>
+                            <template lwc:if={visit.resetVolumeLabel}>
+                                <span class={visit.resetVolumeClass}>{visit.resetVolumeLabel}</span>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="visit-actions">
+                        <lightning-button-icon
+                            icon-name="utility:location"
+                            variant="border-filled"
+                            size="small"
+                            alternative-text="Navigate"
+                            data-id={visit.id}
+                            onclick={handleNavigate}>
+                        </lightning-button-icon>
+                        <lightning-button-icon
+                            icon-name="utility:event"
+                            variant={visit.scheduleVariant}
+                            size="small"
+                            alternative-text="Plan Visit"
+                            title="Plan Visit"
+                            data-id={visit.id}
+                            data-name={visit.name}
+                            onclick={handleScheduleClick}>
+                        </lightning-button-icon>
+                        <lightning-button-icon
+                            icon-name="utility:check"
+                            variant="border-filled"
+                            size="small"
+                            alternative-text="Log Visit"
+                            data-id={visit.id}
+                            onclick={handleLogVisit}>
+                        </lightning-button-icon>
+                        <lightning-button-icon
+                            icon-name="utility:email"
+                            variant="border-filled"
+                            size="small"
+                            alternative-text="Request Meeting"
+                            title="Request Meeting"
+                            data-id={visit.id}
+                            data-name={visit.name}
+                            onclick={handleEmailClick}>
+                        </lightning-button-icon>
+                    </div>
+
+                </div>
+            </template>
+        </template>
+
+    </lightning-card>
+
+    <!-- Schedule visit modal -->
+    <template lwc:if={showScheduleModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Plan Visit — {scheduleAccountName}</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <lightning-input
+                        type="date"
+                        label="Visit date"
+                        value={scheduleDate}
+                        onchange={handleDateChange}
+                        class="slds-var-m-bottom_small">
+                    </lightning-input>
+                    <lightning-input
+                        type="time"
+                        label="Visit time"
+                        value={scheduleTime}
+                        onchange={handleTimeChange}>
+                    </lightning-input>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" variant="neutral" onclick={handleScheduleCancel}></lightning-button>
+                    <lightning-button
+                        label="Add to Route"
+                        variant="neutral"
+                        onclick={handleScheduleConfirm}
+                        class="slds-var-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Meeting request email modal -->
+    <template lwc:if={showEmailModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width:48rem;max-width:90vw;">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Request Meeting — {emailAccountName}</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <template lwc:if={emailLoadError}>
+                        <p class="slds-text-color_error slds-var-m-bottom_small">{emailLoadError}</p>
+                    </template>
+                    <template lwc:else>
+                        <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_small">
+                            This email will be sent to the primary contact and logged as an activity.
+                        </p>
+                        <lightning-input
+                            label="Subject"
+                            value={emailSubject}
+                            onchange={handleEmailSubjectChange}
+                            class="slds-var-m-bottom_small">
+                        </lightning-input>
+                        <lightning-textarea
+                            label="Email body"
+                            value={emailBody}
+                            rows="18"
+                            onchange={handleEmailBodyChange}>
+                        </lightning-textarea>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        variant="neutral"
+                        onclick={handleEmailCancel}>
+                    </lightning-button>
+                    <lightning-button
+                        label="Send Email"
+                        variant="brand"
+                        disabled={emailSending}
+                        onclick={handleEmailSend}
+                        class="slds-var-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

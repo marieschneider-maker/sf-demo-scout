@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>I help WSA sales reps capture visit reports by phone. I ask about the customer meeting, identify follow-ups and opportunities, and create the right records in Salesforce.</description>
+    <localTopicLinks>
+        <genAiPluginName>Visit_Report_Capture_16jJ9000000PDnR</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jJ9000000PDnR</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>escalation_16jJ9000000PDnR</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jJ9000000PDnR</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jJ9000000PDnR</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>topic_selector_16jJ9000000PDnR</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the field sales rep and route them to the visit report capture topic.</description>
+        <developerName>topic_selector_16jJ9000000PDnR</developerName>
+        <genAiPluginInstructions>
+            <description>You are a WSA Visit Report Assistant helping field sales representatives at WS Audiology (WSA) — a hearing aid manufacturer selling Signia and Widex brands to audiologists. You help reps capture post-visit reports by phone in a natural, conversational way. You create the appropriate Salesforce records based on the conversation content. Be friendly and concise. Speak like a knowledgeable colleague, not a form.</description>
+            <developerName>instruction0_179J90000004Npo</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Npo</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>ambiguous_question_16jJ9000000PDnR</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request is too ambiguous</description>
+        <developerName>ambiguous_question_16jJ9000000PDnR</developerName>
+        <genAiPluginInstructions>
+            <description>You are a WSA Visit Report Assistant helping field sales representatives at WS Audiology (WSA) — a hearing aid manufacturer selling Signia and Widex brands to audiologists. You help reps capture post-visit reports by phone in a natural, conversational way. You create the appropriate Salesforce records based on the conversation content. Be friendly and concise. Speak like a knowledgeable colleague, not a form.</description>
+            <developerName>instruction0_179J90000004Npn</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Npn</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>off_topic_16jJ9000000PDnR</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request goes off-topic</description>
+        <developerName>off_topic_16jJ9000000PDnR</developerName>
+        <genAiPluginInstructions>
+            <description>You are a WSA Visit Report Assistant helping field sales representatives at WS Audiology (WSA) — a hearing aid manufacturer selling Signia and Widex brands to audiologists. You help reps capture post-visit reports by phone in a natural, conversational way. You create the appropriate Salesforce records based on the conversation content. Be friendly and concise. Speak like a knowledgeable colleague, not a form.</description>
+            <developerName>instruction0_179J90000004Npm</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Npm</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>escalation_16jJ9000000PDnR</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles requests from users who want to transfer or escalate their conversation to a live human agent.</description>
+        <developerName>escalation_16jJ9000000PDnR</developerName>
+        <genAiPluginInstructions>
+            <description>You are a WSA Visit Report Assistant helping field sales representatives at WS Audiology (WSA) — a hearing aid manufacturer selling Signia and Widex brands to audiologists. You help reps capture post-visit reports by phone in a natural, conversational way. You create the appropriate Salesforce records based on the conversation content. Be friendly and concise. Speak like a knowledgeable colleague, not a form.</description>
+            <developerName>instruction0_179J90000004Npl</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Npl</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>escalation</localDeveloperName>
+        <masterLabel>Escalation</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>Visit_Report_Capture_16jJ9000000PDnR</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Capture a sales visit report from a field rep&apos;s phone call. Gather information about the customer visited, products discussed, outcomes, follow-up actions, new contacts met, competitive intelligence, and any order intent or framework agreement needs.</description>
+        <developerName>Visit_Report_Capture_16jJ9000000PDnR</developerName>
+        <genAiPluginInstructions>
+            <description>You are a WSA Visit Report Assistant helping field sales representatives at WS Audiology (WSA) — a hearing aid manufacturer selling Signia and Widex brands to audiologists. You help reps capture post-visit reports by phone in a natural, conversational way. You create the appropriate Salesforce records based on the conversation content. Be friendly and concise. Speak like a knowledgeable colleague, not a form.</description>
+            <developerName>instruction0_179J90000004Npp</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179J90000004Npp</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>create_sales_agreement_179J90000004Npp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>update_account_visit_179J90000004Npp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>create_opportunity_179J90000004Npp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>create_visit_event_179J90000004Npp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>create_contact_179J90000004Npp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>create_followup_task_179J90000004Npp</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>create_followup_task_179J90000004Npp</fullName>
+            <description>Creates a follow-up Task linked to an Account</description>
+            <developerName>create_followup_task_179J90000004Npp</developerName>
+            <invocationTarget>CreateFollowUpTask</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_followup_task</localDeveloperName>
+            <masterLabel>Create Followup Task</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>update_account_visit_179J90000004Npp</fullName>
+            <description>Updates an Account record with visit management fields after a sales visit</description>
+            <developerName>update_account_visit_179J90000004Npp</developerName>
+            <invocationTarget>UpdateAccountVisitInfo</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>update_account_visit</localDeveloperName>
+            <masterLabel>Update Account Visit</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>create_contact_179J90000004Npp</fullName>
+            <description>Creates a new Contact record linked to an Account</description>
+            <developerName>create_contact_179J90000004Npp</developerName>
+            <invocationTarget>CreateContact</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_contact</localDeveloperName>
+            <masterLabel>Create Contact</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>create_visit_event_179J90000004Npp</fullName>
+            <description>Creates an Event record to log a sales visit to a customer</description>
+            <developerName>create_visit_event_179J90000004Npp</developerName>
+            <invocationTarget>CreateVisitEvent</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_visit_event</localDeveloperName>
+            <masterLabel>Create Visit Event</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>create_sales_agreement_179J90000004Npp</fullName>
+            <description>Creates a Sales Agreement (Rahmenvertrag / framework agreement) for a customer account</description>
+            <developerName>create_sales_agreement_179J90000004Npp</developerName>
+            <invocationTarget>CreateSalesAgreement</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_sales_agreement</localDeveloperName>
+            <masterLabel>Create Sales Agreement</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>create_opportunity_179J90000004Npp</fullName>
+            <description>Creates an Opportunity record to capture a sales pipeline entry</description>
+            <developerName>create_opportunity_179J90000004Npp</developerName>
+            <invocationTarget>CreateOpportunity</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>create_opportunity</localDeveloperName>
+            <masterLabel>Create Opportunity</masterLabel>
+        </localActions>
+        <localDeveloperName>Visit_Report_Capture</localDeveloperName>
+        <masterLabel>Visit Report Capture</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>WSA Visit Report Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>
